@@ -209,13 +209,15 @@ angular.module('app.equipoItem', ['ui.router', 'ngSanitize',
   };
 
   this.cerrarVotacion = () => {
-    let sum = 0, count = 0, countVotos = 0, countInfinite = 0, countNose = 0;
+    let sum = 0, count = 0, countVotos = 0, countInfinite = 0, countNose = 0, countNoVoto = 0;
     angular.forEach(this.votacion.votos, (voto) => {
       count++;
       if (OpcionesVotoInfitite===voto) {
         countInfinite++;
       } else if (OpcionesVotoNose===voto) {
         countNose++;
+      } else if (OpcionesVotoNose===false) {
+        countNoVoto++;
       } else {
         countVotos++;
         sum = sum + voto;
@@ -223,7 +225,7 @@ angular.module('app.equipoItem', ['ui.router', 'ngSanitize',
     });
     const avg = countVotos? sum / countVotos : null;
     votacionRef
-    .set({ countInfinite, countNose, countVotos, count, sum, avg, cerrada: true }, {merge: true})
+    .set({ countInfinite, countNose, countVotos, countNoVoto, count, sum, avg, cerrada: true }, {merge: true})
     .then(() => {
       console.log('success');
     });
