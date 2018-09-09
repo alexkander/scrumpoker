@@ -1,0 +1,11 @@
+@import 'modules/app/vars';
+
+@each $color, $value in $theme-colors {
+  .ly-voto--#{$color} {
+    background-color: rgba($value, 0.8);
+  }
+}
+
+.ly-voto--light{
+  color: $dark;
+}

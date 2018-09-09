@@ -1,0 +1,59 @@
+<div class="d-flex w-100 h-100 flex-column">
+  <div class="p-3">
+
+    <div class="d-flex pb-3">
+      <div>
+        <img class="img-thumbnail" ng-src="{{AppCtrl.currentUser.photoURL}}" alt="" width="64" height="64">
+      </div>
+      <div class="flex-grow-1 px-3">
+        <div class="font-weight-bold">{{ AppCtrl.currentUser.displayName }}</div>
+        <div class="font-italic">{{ AppCtrl.currentUser.email }}</div>
+      </div>
+      <div class="text-right">
+        <div><button class="btn btn-danger" ng-click="AppCtrl.signOut()"><i class="fas fa-power-off"></i></button></div>
+      </div>
+    </div>
+
+    <ul class="list-group">
+      <li class="list-group-item bg-primary text-light d-flex">
+        <div class="flex-grow-1">Equipos</div>
+        <a class="text-light" ng-click="EquiposCtrl.showModalCrearEquipo()"><i class="fas fa-plus"></i></a>
+      </li>
+      <li class="list-group-item d-flex"
+          ng-repeat="record in EquiposCtrl.listado track by record.id"
+          ui-sref="app.equipoItem({equipoId: record.id})">
+        <div class="pr-3 flex-grow-1">{{ record.data.nombre }}</div>
+        <div class="rounded px-1" ng-class="record.data._roles[AppCtrl.currentUser.uid] | roleClass">
+          {{ record.data._roles[AppCtrl.currentUser.uid] }}
+        </div>
+      </li>
+    </ul>
+
+  </div>
+  
+  <div id="modalCrearEquipo" class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <form class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Crear equipo</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="modalCrearEquipoNombre">Nombre del equipo</label>
+            <input id="modalCrearEquipoNombre" class="form-control" type="text" placeholder="Nombre del equipo" ng-model="EquiposCtrl.equipo.nombre">
+          </div>
+        </div>
+        <div></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" ng-click="EquiposCtrl.crearEquipo()">Crear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+</div>

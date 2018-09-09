@@ -1,0 +1,148 @@
+@import 'modules/app/vars';
+
+html,body{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-family: "Roboto", "Helvetica Neue", sans-serif;
+  text-rendering: optimizeLegibility;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  font-smoothing: antialiased;
+  text-size-adjust: none;}
+
+[ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
+  display: none !important;
+}
+
+[goback]{
+  cursor: pointer;
+  &:active{
+    opacity: 0.5;
+  }
+}
+
+.ly-app--absolute-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.ly-app--dropdown{
+  width: 100%;
+}
+
+.ly-app--square{
+  position: relative;
+  &:before{
+    content:        ' ';
+    display:        block;
+    width:          100%;
+    height:         0;
+    padding-bottom: 100%;
+  }
+  >div{
+    position: absolute;
+    top:      0;
+    left:     0;
+    width:    100%;
+    height:   100%;
+  }
+}
+
+.ly-app--scrollable {
+  overflow: auto;
+}
+
+.ly-app--overflow-hidden {
+  overflow: hidden;
+}
+
+.w-33{
+  width: (100% / 3);
+}
+
+// .ly-app--top-bar {
+//   z-index: 1;
+//   box-shadow: 0 2px 4px rgba(0,0,0,.2);
+// }
+
+// .ly-app--bottom-bar {
+//   z-index: 1;
+//   box-shadow: 0 -1px 4px rgba(0,0,0,.2)
+// }
+
+// .ly-app--link{
+//   color: inherit;
+//   &:hover{
+//     color: $primary;
+//     text-decoration: none;
+//   }
+//   &:active{
+//     color: mix(black, $primary, 25%);
+//   }
+// }
+
+// .ly-app--link-item {
+//   color: inherit;
+//   a{
+//     color: inherit;
+//     text-decoration: none;
+//   }
+//   &:not(.active):hover{
+//     text-decoration: none;
+//   }
+// }
+
+// .ly-app--modal-dialog {
+//   margin: 0;
+//   padding: 1.5rem;
+// }
+
+// .ly-app--modal {
+//   max-height: 70%;
+// }
+
+// .ly-app--modal-body{
+//   overflow: auto;
+// }
+
+// .animation-slide-in-right-out-left,
+// .animation-fade-in-out{
+//   &.ng-enter,
+//   &.ng-leave{
+//     position: absolute;
+//     top:      0;
+//     left:     0;
+//   }
+// }
+
+// .animation-slide-in-right-out-left {
+//   &.ng-enter {
+//     animation: slideInRight .5s;
+//   }
+//   &.ng-leave {
+//     animation: slideOutLeft .5s;
+//   }
+// }
+
+// .animation-fade-in-out {
+//   &.ng-enter {
+//     animation: fadeIn .2s;
+//   }
+//   &.ng-leave {
+//     animation: fadeOut .2s;
+//   }
+// }
+
+// .animation-inline-fade {
+//   &.ng-enter {
+//     position: absolute;
+//     top: 0;
+//     left: 0;
+//     animation: fadeIn .2s;
+//   }
+//   &.ng-leave {
+//     animation: fadeOut .2s;
+//   }
+// }

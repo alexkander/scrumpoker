@@ -1,0 +1,23 @@
+@charset 'UTF-8';
+
+$env: 'development' !default;
+
+$assets-path: "/assets" !default;
+
+@if ($env == 'production') {
+  $assets-path: "../assets";
+}
+
+$fa-font-path: "#{$assets-path}/fonts/fontawesome";
+
+// $primary:   #a8002c;
+// $secondary: #f43b47;
+// $light:     #f2f6f7;
+// $info:      #34495E;
+// $dark:      #232632;
+
+$modal-backdrop-opacity: 0.8;
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/mixins';
