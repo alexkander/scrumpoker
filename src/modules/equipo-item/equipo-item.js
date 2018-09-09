@@ -216,7 +216,7 @@ angular.module('app.equipoItem', ['ui.router', 'ngSanitize',
         countInfinite++;
       } else if (OpcionesVotoNose===voto) {
         countNose++;
-      } else if (OpcionesVotoNose===false) {
+      } else if (false===voto) {
         countNoVoto++;
       } else {
         countVotos++;
