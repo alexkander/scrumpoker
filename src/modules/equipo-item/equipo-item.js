@@ -55,8 +55,14 @@ angular.module('app.equipoItem', ['ui.router', 'ngSanitize',
   OpcionesVoto.map((item) => {
     porVoto[item.valor] = item.content;
   });
-  return (voto) => {
-    return porVoto[voto] || '<i class="fas fa-sync fa-spin"></i>';
+  return (voto, cerrada) => {
+    if (porVoto[voto]) {
+      return `<div class="display-3">${porVoto[voto]}</div>`;
+    }
+    if (cerrada) {
+      return '<div class="h3">No votó</div>';
+    }
+    return '<i class="fas fa-sync fa-spin fa-3x"></i>';
   };
 })
 
@@ -204,8 +210,10 @@ angular.module('app.equipoItem', ['ui.router', 'ngSanitize',
     });
   };
 
-  this.deshacerVoto = () => {
-    this.enviarVoto(false);
+  this.deshacerVoto = (uid) => {
+    if(uid === this.currentUser.uid && !this.votacionCerrada()) {
+      this.enviarVoto(false);  
+    }
   };
 
   this.cerrarVotacion = () => {

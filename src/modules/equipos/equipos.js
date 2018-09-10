@@ -105,4 +105,12 @@ angular.module('app.equipos', ['ui.router',
       integrante: ['bg-primary', 'text-light'],
     }[role] || ['border', 'border-dark'];
   };
+})
+
+.filter('equipoIntegrantes', function () { 'ngInject';
+  return (equipo) => {
+    console.log(equipo)
+    var integrantes = Object.keys(equipo._roles).length;
+    return integrantes===1? '1 integrante': (integrantes + ' integrantes');
+  };
 });

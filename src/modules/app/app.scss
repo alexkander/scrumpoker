@@ -58,6 +58,25 @@ html,body{
   overflow: hidden;
 }
 
+.ly-app--topbar{
+  z-index: 1;
+}
+
+.ly-app--body{
+  z-index: 0;
+}
+
+.ly-app--float-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+}
+
+.ly-app--float-button {
+  width: 3rem;
+  height: 3rem;
+}
+
 .w-33{
   width: (100% / 3);
 }

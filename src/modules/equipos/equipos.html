@@ -1,33 +1,67 @@
-<div class="d-flex w-100 h-100 flex-column">
-  <div class="p-3">
-
-    <div class="d-flex pb-3">
-      <div>
-        <img class="img-thumbnail" ng-src="{{AppCtrl.currentUser.photoURL}}" alt="" width="64" height="64">
+<div class="d-flex w-100 h-100 flex-column bg-dark text-light">
+  
+  <div class="ly-app--topbar bg-secondary shadow">
+    <nav class="navbar navbar-light shadow">
+      <div class="d-flex flex-grow-1 w-100 align-items-center">
+        <div class="navbar-brand text-light w-100 text-truncate">
+          <i class="fas fa-users"></i>
+          <span class="pl-2">Scrum Cards - Equipos</span>
+        </div>
+        <a class="text-light" ng-click="mostrarProfile = !mostrarProfile">
+          <i class="fas fa-user"></i>
+        </a>
       </div>
-      <div class="flex-grow-1 px-3">
+    </nav>
+    <div class="d-flex flex-grow-1 w-100 align-items-center px-3 py-2" ng-if="mostrarProfile">
+      <div class="pr-3">
+        <div class="rounded shadow ly-app--square ly-app--overflow-hidden ly-profile--image">
+          <div>
+            <img class="img-fluid d-block" alt=""
+                 ng-src="{{AppCtrl.currentUser.photoURL}}">
+          </div>
+        </div>
+      </div>
+      <div class="flex-grow-1 pr-3 small">
         <div class="font-weight-bold">{{ AppCtrl.currentUser.displayName }}</div>
         <div class="font-italic">{{ AppCtrl.currentUser.email }}</div>
       </div>
-      <div class="text-right">
-        <div><button class="btn btn-danger" ng-click="AppCtrl.signOut()"><i class="fas fa-power-off"></i></button></div>
+      <a class="text-light" ng-click="AppCtrl.signOut()">
+        <i class="fas fa-power-off fa-lg"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="ly-app--body px-3 pt-3 flex-grow-1 ly-app--scrollable">
+
+    <div class="pb-3" ng-repeat="record in EquiposCtrl.listado track by record.id">
+      <div class="rounded shadow bg-secondary d-flex ly-app--overflow-hidden"
+          ui-sref="app.equipoItem({equipoId: record.id})">
+        <div class="ly-app--square shadow ly-equipo--image">
+          <div class="d-flex align-items-center justify-content-center">
+            <i class="fas fa-users fa-2x"></i>
+          </div>
+        </div>
+        <div class="flex-grow-1 p-3 d-flex">
+          <div class="flex-grow-1">
+            <div>{{ record.data.nombre }}</div>
+            <div class="small">{{ record.data | equipoIntegrantes}}</div>
+          </div>
+          <div>
+            <div class="rounded small shadow px-2"
+                  ng-class="record.data._roles[AppCtrl.currentUser.uid] | roleClass">
+              {{ record.data._roles[AppCtrl.currentUser.uid] }}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <ul class="list-group">
-      <li class="list-group-item bg-primary text-light d-flex">
-        <div class="flex-grow-1">Equipos</div>
-        <a class="text-light" ng-click="EquiposCtrl.showModalCrearEquipo()"><i class="fas fa-plus"></i></a>
-      </li>
-      <li class="list-group-item d-flex"
-          ng-repeat="record in EquiposCtrl.listado track by record.id"
-          ui-sref="app.equipoItem({equipoId: record.id})">
-        <div class="pr-3 flex-grow-1">{{ record.data.nombre }}</div>
-        <div class="rounded px-1" ng-class="record.data._roles[AppCtrl.currentUser.uid] | roleClass">
-          {{ record.data._roles[AppCtrl.currentUser.uid] }}
-        </div>
-      </li>
-    </ul>
+    <div class="ly-app--float-container">
+      <a class="btn btn-success shadow rounded-circle ly-app--float-button d-flex align-items-center justify-content-center"
+         ng-click="EquiposCtrl.showModalCrearEquipo()">
+        <i class="fas fa-plus"></i>
+      </a>
+    </div>
 
   </div>
   
@@ -54,6 +88,5 @@
       </form>
     </div>
   </div>
-
-
+  
 </div>

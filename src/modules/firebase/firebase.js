@@ -31,17 +31,17 @@ angular.module('firebase', [
         autoUpgradeAnonymousUsers: true,
         // Will use popup for IDP Providers sign-in flow instead of the default, redirect.
         signInFlow: 'popup',
-        // signInSuccessUrl: 'https://alzadigital.com',
+        // signInSuccessUrl: 'https://www.alzadigital.com',
         signInOptions: [
           firebase.auth.GoogleAuthProvider.PROVIDER_ID,
-          firebase.auth.EmailAuthProvider.PROVIDER_ID,
-          firebase.auth.FacebookAuthProvider.PROVIDER_ID,
-          firebaseui.auth.AnonymousAuthProvider.PROVIDER_ID
+          // firebase.auth.EmailAuthProvider.PROVIDER_ID,
+          // firebase.auth.FacebookAuthProvider.PROVIDER_ID,
+          // firebaseui.auth.AnonymousAuthProvider.PROVIDER_ID
         ],
         // Terms of service url.
-        tosUrl: 'https://alzadigital.com',
+        tosUrl: 'https://www.alzadigital.com/terms-of-services',
         // Privacy policy url.
-        privacyPolicyUrl: 'https://alzadigital.com',
+        privacyPolicyUrl: 'https://www.alzadigital.com/policy-privacy',
         callbacks: {
           signInSuccessWithAuthResult: (authResult, redirectUrl) => {
             $scope.onAuthed({$authResult: authResult});
