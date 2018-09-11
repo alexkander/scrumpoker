@@ -6,48 +6,66 @@
       <div class="d-flex flex-grow-1 w-100 align-items-center">
         <a goback class="navbar-brand text-light w-100 text-truncate">
           <i class="fa fa-chevron-left"></i>
-          <span class="pl-2">{{EquipoItemCtrl.equipo.nombre}}</span>
+          <span class="pl-2">{{EquipoItemCtrl.equipoActual.nombre}}</span>
         </a>
         <a class="text-light"
-           ng-click="EquipoItemCtrl.mostarAgregarIntegrante = !EquipoItemCtrl.mostarAgregarIntegrante"
-           ng-if="EquipoItemCtrl.esOwner() && !EquipoItemCtrl.votacionCerrada() && !EquipoItemCtrl.mostrarVotacion() && !EquipoItemCtrl.mostrarVotos()">
-          <i class="fas fa-plus"></i>
+           ng-click="EquipoItemCtrl.iniciarEdicion()"
+           ng-if="EquipoItemCtrl.esOwner() && !EquipoItemCtrl.votacionCerrada() && !EquipoItemCtrl.mostrarVotacion() && !EquipoItemCtrl.mostrarVotos() && !EquipoItemCtrl.editando">
+          <i class="fas fa-edit"></i>
         </a>
-      </div>
-    </nav>
-    
-    <div class="d-flex flex-grow-1 w-100 align-items-center px-3 py-2" ng-if="EquipoItemCtrl.mostarAgregarIntegrante">
-      <div class="dropdown flex-grow-1">
-        <input class="form-control dropdown-toggle flex-grow-1"
-               type="text"
-               placeholder="Buscar Email"
-               ng-model="EquipoItemCtrl.buscarUsuarioText"
-               ng-change="EquipoItemCtrl.buscarUsuario(EquipoItemCtrl.buscarUsuarioText)"
-               id="dropdownMenuLink"
-               data-toggle="dropdown"
-               aria-haspopup="true"
-               aria-expanded="false">
-        <div class="dropdown-menu ly-app--dropdown"
-             aria-labelledby="dropdownMenuLink">
-          <a class="dropdown-item d-flex align-items-center"
-             ng-repeat="itemUser in EquipoItemCtrl.resultadoBusqueda"
-             ng-if="!EquipoItemCtrl.listUsers[itemUser.uid]"
-             ng-click="EquipoItemCtrl.agregarIntegrante(itemUser)">
-            <div class="pr-3">
-              <img ng-src="{{itemUser.photoURL}}" alt="" width="32" height="32">
-            </div>
-            <div class="pr-3 flex-grow-1">
-              <div>{{ itemUser.displayName }}</div>
-              <small class="d-block">{{ itemUser.email }}</small>
-            </div>
+        <div class="d-flex" ng-if="EquipoItemCtrl.editando">
+          <a class="text-light"
+             ng-click="EquipoItemCtrl.cancelarEdicion()">
+            <i class="fas fa-times"></i>
+          </a>
+          <a class="text-light"
+             ng-click="EquipoItemCtrl.guardarCambios()">
+            <i class="fas fa-save"></i>
           </a>
         </div>
       </div>
-      <div class="pl-3">
-        <a ng-click="EquipoItemCtrl.mostarAgregarIntegrante = false">
+    </nav>
+    
+    <div class="d-flex flex-column flex-grow-1 w-100 align-items-center px-3 py-3" ng-if="EquipoItemCtrl.editando">
+      <div class="pb-3 w-100">
+        <input class="form-control"
+               type="text"
+               placeholder="Nombre equipo"
+               ng-model="EquipoItemCtrl.equipo.nombre">
+      </div>
+      <div class="w-100">
+        <div class="dropdown ">
+          <input class="form-control dropdown-toggle"
+                 type="text"
+                 placeholder="Buscar Email"
+                 ng-model="EquipoItemCtrl.buscarUsuarioText"
+                 ng-change="EquipoItemCtrl.buscarUsuario(EquipoItemCtrl.buscarUsuarioText)"
+                 id="dropdownMenuLink"
+                 data-toggle="dropdown"
+                 aria-haspopup="true"
+                 aria-expanded="false">
+          <div class="dropdown-menu ly-app--dropdown"
+               aria-labelledby="dropdownMenuLink">
+            <a class="dropdown-item d-flex align-items-center"
+               ng-repeat="itemUser in EquipoItemCtrl.resultadoBusqueda"
+               ng-if="!EquipoItemCtrl.listUsers[itemUser.uid]"
+               ng-click="EquipoItemCtrl.agregarIntegrante(itemUser)">
+              <div class="pr-3">
+                <img ng-src="{{itemUser.photoURL}}" alt="" width="32" height="32">
+              </div>
+              <div class="pr-3 flex-grow-1">
+                <div>{{ itemUser.displayName }}</div>
+                <small class="d-block">{{ itemUser.email }}</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="pl-3">
+        <a ng-click="EquipoItemCtrl.editando = false">
           <i class="fas fa-times"></i>
         </a>
-      </div>
+      </div> -->
     </div>
 
     <div class="p-2 d-flex" ng-if="EquipoItemCtrl.votacionCerrada()">
@@ -71,7 +89,7 @@
   <div class="ly-app--body pl-3 pt-3 flex-grow-1 ly-app--scrollable">
     
     <div class="d-flex flex-wrap">
-      <div class="w-50 pr-3 pb-3" ng-repeat="(uid, integrante) in EquipoItemCtrl.listUsers">
+      <div class="w-50 pr-3 pb-3 position-relative" ng-repeat="(uid, integrante) in EquipoItemCtrl.listUsers">
         <div class="rounded bg-secondary shadow ly-app--square ly-app--overflow-hidden">
           <div>
             <img class="img-fluid d-block" alt=""
@@ -82,10 +100,13 @@
                ng-click="EquipoItemCtrl.deshacerVoto(uid)"
                ng-bind-html="EquipoItemCtrl.votacion.votos[uid] | opcionVotoContent:EquipoItemCtrl.votacion.cerrada"></div>
         </div>
+        <i class="fas fa-times-circle fa-lg ly-equipo--icon-eliminar"
+           ng-if="EquipoItemCtrl.editando"
+           ng-click="EquipoItemCtrl.eliminarIntegrante(integrante.data)"></i>
       </div>
     </div>
 
-    <div class="ly-app--float-container" ng-if="EquipoItemCtrl.esOwner() && !EquipoItemCtrl.mostarAgregarIntegrante">
+    <div class="ly-app--float-container" ng-if="EquipoItemCtrl.esOwner() && !EquipoItemCtrl.editando">
       <div class="d-flex">
         <div class="pl-3" ng-if="EquipoItemCtrl.sinVotacion()">
           <a class="btn btn-success shadow rounded-circle ly-equipos--float-button text-center d-flex align-items-center justify-content-center"

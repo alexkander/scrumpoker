@@ -66,7 +66,7 @@ angular.module('app.equipoItem', ['ui.router', 'ngSanitize',
   };
 })
 
-.controller('EquipoItemCtrl', function (Equipos, Usuarios, Votos, OpcionesVoto, OpcionesVotoInfitite, OpcionesVotoNose, $scope, $q, $timeout, $stateParams) { 'ngInject';
+.controller('EquipoItemCtrl', function (Equipos, Usuarios, Votos, OpcionesVoto, OpcionesVotoInfitite, OpcionesVotoNose, firebase, $scope, $q, $timeout, $stateParams) { 'ngInject';
 
   this.OpcionesVoto = OpcionesVoto;
 
@@ -83,6 +83,7 @@ angular.module('app.equipoItem', ['ui.router', 'ngSanitize',
     .onSnapshot((equipoDoc) => {
       $timeout(() => {
         this.equipo = equipoDoc.data();
+        this.equipoActual = angular.extend({}, this.equipo);
         this.listUsers = {};
         angular.forEach(this.equipo._roles, (role, uid) => {
           if (!this.listUsers[uid]) {
@@ -97,7 +98,6 @@ angular.module('app.equipoItem', ['ui.router', 'ngSanitize',
         });
         if (this.equipo.votacion) {
           votacionRef = Votos.doc(this.equipo.votacion);
-          
           const unsubscribeVotacion = votacionRef
           .onSnapshot((votacionDoc) => {
             $timeout(() => {
@@ -123,26 +123,6 @@ angular.module('app.equipoItem', ['ui.router', 'ngSanitize',
   });
 
   this.voto = null;
-
-  this.esOwner = () => {
-    return this.equipo && this.equipo._roles[this.currentUser.uid] == 'owner';
-  };
-
-  this.sinVotacion = () => {
-    return !this.votacion;
-  };
-
-  this.mostrarVotacion = () => {
-    return this.votacion && this.votacion.votos[this.currentUser.uid] === false;
-  };
-
-  this.mostrarVotos = () => {
-    return this.votacion && this.votacion.votos[this.currentUser.uid] !== false;
-  };
-
-  this.votacionCerrada = () => {
-    return this.votacion && this.votacion.cerrada;
-  };
 
   this.buscarUsuario = (equipo) => {
     this.resultadoBusqueda = [];
@@ -177,16 +157,24 @@ angular.module('app.equipoItem', ['ui.router', 'ngSanitize',
     }, { merge: true });
   };
 
+  this.eliminarIntegrante = (usuario) => {
+    this.listUsers[usuario.uid] = null;
+    delete this.listUsers[usuario.uid];
+    this.equipo._roles[usuario.uid] = null;
+    delete this.equipo._roles[usuario.uid];
+    equipoRef.set({
+      _roles: { [usuario.uid]: firebase.firestore.FieldValue.delete() }
+    }, { merge: true });
+  };
+
   this.iniciarVotacion = () => {
     this.voto = null;
     const votos = {};
     angular.forEach(this.listUsers, (user, uid) => votos[uid] = false);
-
     Votos.add({ equipoId: $stateParams.equipoId, votos })
     .then((docRef) => {
       return equipoRef.set({ votacion: docRef.id }, { merge: true});
     });
-
   };
 
   this.cancelarVotacion = () => {
@@ -236,6 +224,41 @@ angular.module('app.equipoItem', ['ui.router', 'ngSanitize',
     .set({ countInfinite, countNose, countVotos, countNoVoto, count, sum, avg, cerrada: true }, {merge: true})
     .then(() => {
       console.log('success');
+    });
+  };
+
+  this.esOwner = () => this.equipo && this.equipo._roles[this.currentUser.uid] == 'owner';
+
+  this.sinVotacion = () => !this.votacion;
+
+  this.mostrarVotacion = () => this.votacion && this.votacion.votos[this.currentUser.uid] === false;
+
+  this.mostrarVotos = () => this.votacion && this.votacion.votos[this.currentUser.uid] !== false;
+
+  this.votacionCerrada = () => this.votacion && this.votacion.cerrada;
+
+  this.estaEditando = () => this.editando;
+
+  this.iniciarEdicion = () => {
+    this.editando       = true;
+    this.equipoOriginal = this.equipo;
+    this.equipo         = angular.extend({}, this.equipo);
+  };
+
+  this.cancelarEdicion = () => {
+    this.editando = false;
+    this.equipo   = this.equipoOriginal;
+  };
+
+  this.guardarCambios = () => {
+    equipoRef.set({
+      nombre: this.equipo.nombre,
+    }, { merge: true })
+    .then(() => {
+      $timeout(() => {
+        this.editando = false;
+        this.equipoActual = this.equipo;
+      });
     });
   };
 
