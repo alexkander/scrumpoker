@@ -4,9 +4,9 @@ import PropTypes from 'prop-types';
 export default class AppContainer extends Component {
   render() {
     const {
-      children, theme, align, style,
+      children, theme, align, style, dir,
     } = {
-      theme: '', align: '', style: {}, ...this.props,
+      theme: '', align: '', style: {}, dir: 'column', ...this.props,
     };
     const [bg, text] = theme.split(':');
     const [alignItems, justifyContent] = align.split(':');
@@ -17,7 +17,7 @@ export default class AppContainer extends Component {
     return (
       <div
         style={{ ...style }}
-        className={`d-flex w-100 h-100 ${alignItemsCls} ${justifyContentCls} ${bgCls} ${textCls}`}
+        className={`d-flex flex-${dir} w-100 h-100 ${alignItemsCls} ${justifyContentCls} ${bgCls} ${textCls}`}
       >
         {children}
       </div>
@@ -27,6 +27,7 @@ export default class AppContainer extends Component {
 
 AppContainer.propType = {
   children: PropTypes.element.isRequerid,
+  dir: PropTypes.string,
   theme: PropTypes.string,
   align: PropTypes.string,
   style: PropTypes.object,
