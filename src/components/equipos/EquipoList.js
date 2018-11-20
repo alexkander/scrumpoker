@@ -34,20 +34,20 @@ function renderUserRole(user, equipo) {
 export default class EquipoList extends Component {
   constructor(props) {
     super(props);
+    const { user } = props;
     this.listadoData = {};
     this.listadoIds = [];
-    this.state = { listado: [], loaded: false };
-    const { user } = props;
-    this._loadFirebaseRestaurants(user, []);
+    this.state = { user, listado: [], loaded: false };
+    this._loadFirebase(user, []);
   }
 
   componentWillReceiveProps(nextProps) {
     const { user } = nextProps;
     const { listado } = this.state;
-    this._loadFirebaseRestaurants(user, listado);
+    this._loadFirebase(user, listado);
   }
 
-  _loadFirebaseRestaurants(user, oldListado) {
+  _loadFirebase(user, oldListado) {
     let listado = oldListado;
     firebase.firestore().collection('equipos')
       .where(`_roles.${user.uid}`, '>', '')
@@ -78,13 +78,12 @@ export default class EquipoList extends Component {
               }
             }
           });
-        this.setState({ listado, loaded: true });
+        this.setState({ user, listado, loaded: true });
       });
   }
 
   render() {
-    const { user } = this.props;
-    const { listado, loaded } = this.state;
+    const { user, listado, loaded } = this.state;
     const items = [];
 
     if (!loaded) {

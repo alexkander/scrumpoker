@@ -7,8 +7,6 @@ export default class ScreenEquipoList extends Component {
   constructor(props) {
     super(props);
     const { user } = props;
-    this.listadoData = {};
-    this.listadoIds = [];
     this.state = { user };
   }
 
