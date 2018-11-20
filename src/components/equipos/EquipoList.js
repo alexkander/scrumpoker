@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import * as firebase from 'firebase';
 import ReactCSSTransitionGroup from 'react-addons-css-transition-group';
+import { Link } from 'react-router-dom';
 
 import AppContainer from '../AppContainer';
 import AppLoading from '../AppLoading';
@@ -36,6 +37,8 @@ export default class EquipoList extends Component {
     this.listadoData = {};
     this.listadoIds = [];
     this.state = { listado: [], loaded: false };
+    const { user } = props;
+    this._loadFirebaseRestaurants(user, []);
   }
 
   componentWillReceiveProps(nextProps) {
@@ -90,7 +93,7 @@ export default class EquipoList extends Component {
       items.push(
         <div key="EquiposItems" className="pt-3 px-3">
           { listado.map(item => (
-            <div className="pb-3" key={`equipo-${item.id}`}>
+            <Link className="pb-3 d-block text-light" key={`equipo-${item.id}`} to={`equipo/${item.id}`}>
               <div className="rounded shadow bg-secondary d-flex">
                 <div>
                   <AppSquare size="5rem" rounded={false}>
@@ -109,7 +112,7 @@ export default class EquipoList extends Component {
                   { renderUserRole(user, item) }
                 </div>
               </div>
-            </div>
+            </Link>
           )) }
         </div>,
       );

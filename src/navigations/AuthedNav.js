@@ -1,8 +1,10 @@
 import React, { Component } from 'react';
+import { HashRouter, Route } from 'react-router-dom';
 
 import AppLoading from '../components/AppLoading';
 import AppContainer from '../components/AppContainer';
 import ScreenEquipoList from '../screens/equipos/ScreenEquipoList';
+import ScreenEquipoDetail from '../screens/equipos/ScreenEquipoDetail';
 
 export default class AuthedNav extends Component {
   constructor(props) {
@@ -22,11 +24,17 @@ export default class AuthedNav extends Component {
       return (
         <AppContainer align="center:center">
           <AppLoading />
+          );
         </AppContainer>
       );
     }
     return (
-      <ScreenEquipoList user={user} />
+      <HashRouter forceRefresh={false}>
+        <AppContainer>
+          <Route exact path="/" render={() => <ScreenEquipoList user={user} />} />
+          <Route path="/equipo/:equipoId" render={props => <ScreenEquipoDetail user={user} {...props} />} />
+        </AppContainer>
+      </HashRouter>
     );
   }
 }
