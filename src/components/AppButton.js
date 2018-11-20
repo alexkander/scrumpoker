@@ -1,17 +1,23 @@
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
-
-import AppIcon from './AppIcon';
 
 export default class AppButton extends Component {
   constructor(props) {
     super(props);
-    this.state = { waiting: false };
+    const { hideContentWhenWaiting } = props;
+    this.state = {
+      waiting: false,
+      hideContentWhenWaiting,
+    };
+  }
+
+  componentWillReceiveProps(nextProps) {
+    const { hideContentWhenWaiting } = nextProps;
+    this.setState({ hideContentWhenWaiting });
   }
 
   onClick(e) {
     const { waiting } = this.state;
-    const { onClick, waitFinishPromise } = this.props;
+    const { onClick, waitFinishPromise } = { waitFinishPromise: true, ...this.props };
     if (!onClick || waiting) return;
     if (waitFinishPromise) {
       this.setState({ waiting: true });
@@ -26,28 +32,32 @@ export default class AppButton extends Component {
   }
 
   render() {
-    const { waiting } = this.state;
-    const { children, type, kind } = { type: 'button', ...this.props };
-    const kindCls = kind ? `btn-${kind}` : '';
-    const loading = waiting ? (<AppIcon icon="spinner:spin" />) : '';
+    const { waiting, hideContentWhenWaiting } = this.state;
+    const {
+      children, type, theme, shadow, className,
+    } = {
+      theme: '', type: 'button', shadow: true, className: '', ...this.props,
+    };
+    const [bg, text] = theme.split(':');
+    const bgCls = bg ? `btn-${bg}` : '';
+    const textCls = text ? `text-${text}` : '';
+    const shadowCls = shadow ? 'shadow' : '';
+    const loading = waiting ? (
+      <span className="pl-2">
+        <i className="fas fa-spinner fa-spin" />
+      </span>
+    ) : '';
+    const content = hideContentWhenWaiting && waiting ? null : children;
     return (
       <button
         onClick={e => this.onClick(e)}
         type={type}
         disabled={waiting}
-        className={`btn shadow ${kindCls}`}
+        className={`btn ${bgCls} ${textCls} ${shadowCls} ${className}`}
       >
-        <span className="pr-2">{children}</span>
+        {content}
         {loading}
       </button>
     );
   }
 }
-
-AppButton.propType = {
-  type: PropTypes.string,
-  kind: PropTypes.string,
-  onClick: PropTypes.func,
-  waitFinishPromise: PropTypes.bool,
-  children: PropTypes.element.isRequerid,
-};

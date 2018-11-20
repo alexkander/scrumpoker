@@ -1,34 +1,27 @@
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
 
 export default class AppContainer extends Component {
   render() {
     const {
-      children, theme, align, style, dir,
+      children, theme, align, style, dir, position,
     } = {
-      theme: '', align: '', style: {}, dir: 'column', ...this.props,
+      theme: '', align: '', style: {}, dir: 'column', position: 'relative', ...this.props,
     };
     const [bg, text] = theme.split(':');
-    const [alignItems, justifyContent] = align.split(':');
     const bgCls = bg ? `bg-${bg}` : '';
     const textCls = text ? `text-${text}` : '';
+    const [alignItems, justifyContent] = align.split(':');
+    const dirCls = dir ? `flex-${dir}` : '';
+    const positionCls = position ? `position-${position}` : '';
     const alignItemsCls = alignItems ? `align-items-${alignItems}` : '';
     const justifyContentCls = justifyContent ? `justify-content-${justifyContent}` : '';
     return (
       <div
         style={{ ...style }}
-        className={`d-flex flex-${dir} w-100 h-100 ${alignItemsCls} ${justifyContentCls} ${bgCls} ${textCls}`}
+        className={`d-flex w-100 h-100 ${positionCls} ${dirCls} ${alignItemsCls} ${justifyContentCls} ${bgCls} ${textCls}`}
       >
         {children}
       </div>
     );
   }
 }
-
-AppContainer.propType = {
-  children: PropTypes.element.isRequerid,
-  dir: PropTypes.string,
-  theme: PropTypes.string,
-  align: PropTypes.string,
-  style: PropTypes.object,
-};

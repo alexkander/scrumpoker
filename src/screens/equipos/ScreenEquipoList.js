@@ -9,7 +9,7 @@ export default class ScreenEquipoList extends Component {
     const { user } = props;
     this.listadoData = {};
     this.listadoIds = [];
-    this.state = { user, listado: [], loaded: true };
+    this.state = { user };
   }
 
   componentWillReceiveProps(nextProps) {

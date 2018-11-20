@@ -1,18 +1,15 @@
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
 
 export default class AppSquare extends Component {
   render() {
-    const { children, size } = this.props;
+    const { children, size, rounded } = { rounded: true, ...this.props };
+    const rounedCls = rounded ? 'rounded' : '';
     return (
-      <div className="rounded shadow AppSquare--container" style={{ width: size }}>
-        <div className="AppSquare--inner">{children}</div>
+      <div className={`AppSquare--container ${rounedCls} shadow position-relative`} style={{ width: size }}>
+        <div className="AppSquare--inner d-flex w-100 h-100 h-100 align-items-center justify-content-center">
+          {children}
+        </div>
       </div>
     );
   }
 }
-
-AppSquare.propType = {
-  width: PropTypes.string,
-  children: PropTypes.element.isRequerid,
-};

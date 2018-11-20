@@ -1,8 +1,9 @@
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
+import * as firebase from 'firebase';
+import { notify } from 'react-notify-toast';
 
 import AppSquare from '../AppSquare';
-import AppNavbar from '../AppNavbar';
+import AppButton from '../AppButton';
 
 export default class ProfileNavbar extends Component {
   constructor(props) {
@@ -16,10 +17,24 @@ export default class ProfileNavbar extends Component {
     this.setState({ user });
   }
 
+  async logout() {
+    try {
+      await new Promise((resolve, reject) => {
+        setTimeout(() => {
+          resolve();
+        }, 3000);
+      });
+      // await firebase.auth().signOut();
+      notify.show('Adiós!', 'success');
+    } catch (error) {
+      notify.show(error.message, 'error');
+    }
+  }
+
   render() {
     const { user } = this.state;
     return (
-      <AppNavbar theme="secondary">
+      <nav className="navbar shadow bg-secondary">
         <div className="d-flex flex-grow-1 w-100 align-items-center">
           <div className="pr-3">
             <AppSquare size="3rem">
@@ -34,15 +49,19 @@ export default class ProfileNavbar extends Component {
               {`${user.email}`}
             </div>
           </div>
-          <div className="text-light">
-            <i className="fas fa-power-off fa-lg" />
+          <div className="text-center">
+            <AppButton
+              theme=":light"
+              hideContentWhenWaiting
+              shadow={false}
+              onClick={e => this.logout()}
+              className="btn rounded-circle p-1 bg-transparent"
+            >
+              <i className="fas fa-power-off fa-lg" />
+            </AppButton>
           </div>
         </div>
-      </AppNavbar>
+      </nav>
     );
   }
 }
-
-ProfileNavbar.propType = {
-  user: PropTypes.object,
-};

@@ -57,8 +57,8 @@ export default class AppNav extends Component {
       <AppContainer align="center:center" style={{ overflow: 'hidden', position: 'relative' }}>
         <ReactCSSTransitionGroup
           transitionName="fade"
-          transitionEnterTimeout={500}
-          transitionLeaveTimeout={500}
+          transitionEnterTimeout={100}
+          transitionLeaveTimeout={100}
           className="w-100 h-100"
         >
           {items}

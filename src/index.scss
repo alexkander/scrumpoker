@@ -20,7 +20,7 @@ html,body{
   top: 0;
   left: 0;
   position: absolute;
-  transition: left 500ms ease-in;
+  transition: left 100ms ease-in;
 }
 
 .fade-leave {
@@ -31,7 +31,7 @@ html,body{
 .fade-leave.fade-leave-active {
   left: -100%;
   position: absolute;
-  transition: left 500ms ease-in;
+  transition: left 100ms ease-in;
 }
 
 @import './src/components/AppSquare.scss'

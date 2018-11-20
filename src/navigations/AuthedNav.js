@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
 
 import AppLoading from '../components/AppLoading';
 import AppContainer from '../components/AppContainer';
@@ -31,7 +30,3 @@ export default class AuthedNav extends Component {
     );
   }
 }
-
-AuthedNav.propType = {
-  user: PropTypes.object,
-};
