@@ -8,6 +8,8 @@ import AppFirebaseComponent from '../AppFirebaseComponent';
 import AppContainer from '../AppContainer';
 import AppLoading from '../AppLoading';
 import AppSquare from '../AppSquare';
+import EquipoAddButton from './EquipoAddButton';
+import EquipoForm from './EquipoForm';
 
 import 'react-swipe-to-delete-component/dist/swipe-to-delete.css';
 
@@ -34,6 +36,10 @@ export default class EquipoList extends AppFirebaseComponent {
     if (user.uid !== userNew.uid) {
       this._loadFirebase(user, listado);
     }
+  }
+
+  openModalAddEquipo() {
+    console.log(1111111);
   }
 
   _loadFirebase(user, oldListado) {
@@ -80,29 +86,33 @@ export default class EquipoList extends AppFirebaseComponent {
       items.push(<AppLoading key="AppLoading" />);
     } else {
       items.push(
-        <div key="EquiposItems">
-          { listado.map(item => (
-            <SwipeToDelete key={`equipo-${item.id}`}>
-              <Link className="d-flex align-items-center bg-dark text-light border-bottom border-secondary" to={`equipo/${item.id}`}>
-                <div>
-                  <AppSquare size="5rem" rounded={false} shadow={false}>
-                    <i className="fas fa-users fa-2x" />
-                  </AppSquare>
-                </div>
-                <div className="flex-grow-1 pr-3 py-3 text-truncate">
-                  <div className="text-truncate">
-                    {`${item.data.nombre}`}
+        <div key="EquiposItems" className="w-100 h-100 position-relative">
+          <div className="list-group list-group-flush">
+            { listado.map(item => (
+              <SwipeToDelete key={`equipo-${item.id}`}>
+                <Link className="d-flex align-items-center bg-dark text-light list-group-item list-group-item-action rounded-0 p-0" to={`equipo/${item.id}`}>
+                  <div>
+                    <AppSquare size="5rem" rounded={false} shadow={false}>
+                      <i className="fas fa-users fa-2x" />
+                    </AppSquare>
                   </div>
-                  <div className="text-truncate">
-                    <small>{`${this.constructor.integrantesTexto(item)}`}</small>
+                  <div className="flex-grow-1 pr-3 py-3 text-truncate">
+                    <div className="text-truncate">
+                      {`${item.data.nombre}`}
+                    </div>
+                    <div className="text-truncate">
+                      <small>{`${this.constructor.integrantesTexto(item)}`}</small>
+                    </div>
                   </div>
-                </div>
-                <div className="py-3 pr-3">
-                  { this.constructor.renderUserRole(user, item) }
-                </div>
-              </Link>
-            </SwipeToDelete>
-          )) }
+                  <div className="py-3 pr-3">
+                    { this.constructor.renderUserRole(user, item) }
+                  </div>
+                </Link>
+              </SwipeToDelete>
+            )) }
+          </div>
+          <EquipoAddButton onClick={() => this.openModalAddEquipo()} />
+          <EquipoForm ref="form" />
         </div>,
       );
     }

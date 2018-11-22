@@ -16,16 +16,18 @@ export default class SignupScreen extends Component {
 
   render() {
     return (
-      <div className="bg-dark d-flex w-100 h-100 flex-column align-items-center justify-content-center">
-        <div className="text-light text-center">
-          <div className="text-secondary">
-            <i className="fas fa-users fa-10x" />
+      <div>
+        <div className="bg-dark d-flex w-100 h-100 flex-column align-items-center justify-content-center">
+          <div className="text-light text-center">
+            <div className="text-secondary">
+              <i className="fas fa-users fa-10x" />
+            </div>
+            <div className="h2 py-3">Scrum Cards</div>
+            <AppButton onClick={() => this.googleLoginIn()}>
+              <i className="fab fa-google" />
+              <span className="pl-2">Iniciar sesión con Google</span>
+            </AppButton>
           </div>
-          <div className="h2 py-3">Scrum Cards</div>
-          <AppButton onClick={() => this.googleLoginIn()}>
-            <i className="fab fa-google" />
-            <span className="pl-2">Iniciar sesión con Google</span>
-          </AppButton>
         </div>
       </div>
     );
