@@ -1,12 +1,15 @@
 import React from 'react';
 import * as firebase from 'firebase';
 import ReactCSSTransitionGroup from 'react-addons-css-transition-group';
+import SwipeToDelete from 'react-swipe-to-delete-component';
 import { Link } from 'react-router-dom';
 
 import AppFirebaseComponent from '../AppFirebaseComponent';
 import AppContainer from '../AppContainer';
 import AppLoading from '../AppLoading';
 import AppSquare from '../AppSquare';
+
+import 'react-swipe-to-delete-component/dist/swipe-to-delete.css';
 
 export default class EquipoList extends AppFirebaseComponent {
   constructor(props) {
@@ -77,16 +80,16 @@ export default class EquipoList extends AppFirebaseComponent {
       items.push(<AppLoading key="AppLoading" />);
     } else {
       items.push(
-        <div key="EquiposItems" className="pt-3 px-3">
+        <div key="EquiposItems">
           { listado.map(item => (
-            <Link className="pb-3 d-block text-light" key={`equipo-${item.id}`} to={`equipo/${item.id}`}>
-              <div className="rounded shadow bg-secondary d-flex">
+            <SwipeToDelete key={`equipo-${item.id}`}>
+              <Link className="d-flex align-items-center bg-dark text-light border-bottom border-secondary" to={`equipo/${item.id}`}>
                 <div>
-                  <AppSquare size="5rem" rounded={false}>
+                  <AppSquare size="5rem" rounded={false} shadow={false}>
                     <i className="fas fa-users fa-2x" />
                   </AppSquare>
                 </div>
-                <div className="flex-grow-1 p-3 text-truncate">
+                <div className="flex-grow-1 pr-3 py-3 text-truncate">
                   <div className="text-truncate">
                     {`${item.data.nombre}`}
                   </div>
@@ -97,8 +100,8 @@ export default class EquipoList extends AppFirebaseComponent {
                 <div className="py-3 pr-3">
                   { this.constructor.renderUserRole(user, item) }
                 </div>
-              </div>
-            </Link>
+              </Link>
+            </SwipeToDelete>
           )) }
         </div>,
       );

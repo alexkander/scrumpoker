@@ -32,18 +32,22 @@ export default class EquipoDetail extends AppFirebaseComponent {
     onChange(equipo);
   }
 
-  unsubscribe() {
-    Object.keys(this.unsubscritions).map((unsubscribe) => {
-      this.unsubscritions[unsubscribe]();
-    });
+  execUnsubscribe(name) {
+    if (this.unsubscritions[name]) {
+      this.unsubscritions[name]();
+      this.unsubscritions[name] = null;
+      delete this.unsubscritions[name];
+    }
   }
 
   addUnsubscribe(name, unsubscribe) {
-    this.unsubscritions[name] = () => {
-      this.unsubscritions[name] = null;
-      delete this.unsubscritions[name];
-      unsubscribe();
-    };
+    this.execUnsubscribe(name);
+    this.unsubscritions[name] = unsubscribe;
+  }
+
+  unsubscribe() {
+    Object.keys(this.unsubscritions)
+      .map(unsubscribeName => this.execUnsubscribe(unsubscribeName));
   }
 
   userSubscribe(uid, role) {
@@ -51,7 +55,8 @@ export default class EquipoDetail extends AppFirebaseComponent {
       this.addUnsubscribe(`user-${uid}`, firebase.firestore().collection('usuarios').doc(uid)
         .onSnapshot((usuarioDoc) => {
           this.listUsers[uid] = { role, data: usuarioDoc.data() };
-          const miembros = Object.keys(this.listUsers).map(uid => this.listUsers[uid]);
+          const miembros = Object.keys(this.listUsers)
+            .map(memberId => this.listUsers[memberId]);
           this.setState({ miembros });
         }));
     }
@@ -65,9 +70,8 @@ export default class EquipoDetail extends AppFirebaseComponent {
         this.onChange(equipo);
         this.setState({ equipo, loaded: true });
         this.listUsers = {};
-        Object.keys(equipo._roles).map((uid) => {
-          this.userSubscribe(uid, equipo._roles[uid]);
-        });
+        Object.keys(equipo._roles)
+          .map(uid => this.userSubscribe(uid, equipo._roles[uid]));
       }));
   }
 

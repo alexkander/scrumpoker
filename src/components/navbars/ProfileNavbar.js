@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import * as firebase from 'firebase';
 import { notify } from 'react-notify-toast';
 
 import AppSquare from '../AppSquare';
@@ -19,12 +20,7 @@ export default class ProfileNavbar extends Component {
 
   async logout() {
     try {
-      await new Promise((resolve, reject) => {
-        setTimeout(() => {
-          resolve();
-        }, 3000);
-      });
-      // await firebase.auth().signOut();
+      await firebase.auth().signOut();
       notify.show('Adiós!', 'success');
     } catch (error) {
       notify.show(error.message, 'error');

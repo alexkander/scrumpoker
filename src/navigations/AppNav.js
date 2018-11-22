@@ -20,6 +20,21 @@ export default class AppNav extends Component {
 
   async componentDidMount() {
     await firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        firebase.firestore().collection('usuarios').doc(user.uid)
+          .set({
+            uid: user.uid,
+            email: user.email,
+            photoURL: user.photoURL,
+            displayName: user.displayName,
+          }, { merge: true })
+          .catch((error) => {
+            console.error(error);
+            notify.show(error.message, 'error');
+            return this.logout();
+          });
+      }
+
       this.setState({
         user,
         isLogged: !!user,
@@ -29,7 +44,7 @@ export default class AppNav extends Component {
   }
 
   logout() {
-    firebase.auth().signOut().then(() => {
+    return firebase.auth().signOut().then(() => {
       notify.show('Has cerrado sesión correctamente', 'success');
     }).catch((error) => {
       notify.show(error.message, 'error');
