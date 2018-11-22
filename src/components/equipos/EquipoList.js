@@ -1,55 +1,42 @@
-import React, { Component } from 'react';
+import React from 'react';
 import * as firebase from 'firebase';
 import ReactCSSTransitionGroup from 'react-addons-css-transition-group';
 import { Link } from 'react-router-dom';
 
+import AppFirebaseComponent from '../AppFirebaseComponent';
 import AppContainer from '../AppContainer';
 import AppLoading from '../AppLoading';
 import AppSquare from '../AppSquare';
 
-function integrantesTexto(equipo) {
-  const cant = Object.keys(equipo.data._roles).length;
-  if (cant === 1) {
-    return '1 integrante';
-  }
-  return `${cant} integrantes`;
-}
-
-function getRoleCls(role) {
-  return {
-    integrante: 'bg-primary',
-    owner: 'bg-success',
-  }[role];
-}
-
-function renderUserRole(user, equipo) {
-  const role = equipo.data._roles[user.uid];
-  return (
-    <div className={`rounded small shadow px-2 bg-primary text-light ${getRoleCls(role)}`}>
-      { role }
-    </div>
-  );
-}
-
-export default class EquipoList extends Component {
+export default class EquipoList extends AppFirebaseComponent {
   constructor(props) {
     super(props);
     const { user } = props;
     this.listadoData = {};
     this.listadoIds = [];
     this.state = { user, listado: [], loaded: false };
-    this._loadFirebase(user, []);
+    this.count = 0;
   }
 
-  componentWillReceiveProps(nextProps) {
-    const { user } = nextProps;
+  componentDidMount() {
+    const { user } = this.props;
     const { listado } = this.state;
     this._loadFirebase(user, listado);
   }
 
+  componentWillReceiveProps(nextProps) {
+    const userNew = nextProps.user;
+    const { user } = this.props;
+    const { listado } = this.state;
+    if (user.uid !== userNew.uid) {
+      this._loadFirebase(user, listado);
+    }
+  }
+
   _loadFirebase(user, oldListado) {
     let listado = oldListado;
-    firebase.firestore().collection('equipos')
+    this._unsubscribe();
+    this.unsubscribe = firebase.firestore().collection('equipos')
       .where(`_roles.${user.uid}`, '>', '')
       .onSnapshot((snap) => {
         listado = [...listado];
@@ -104,11 +91,11 @@ export default class EquipoList extends Component {
                     {`${item.data.nombre}`}
                   </div>
                   <div className="text-truncate">
-                    <small>{`${integrantesTexto(item)}`}</small>
+                    <small>{`${this.constructor.integrantesTexto(item)}`}</small>
                   </div>
                 </div>
                 <div className="py-3 pr-3">
-                  { renderUserRole(user, item) }
+                  { this.constructor.renderUserRole(user, item) }
                 </div>
               </div>
             </Link>
@@ -128,5 +115,29 @@ export default class EquipoList extends Component {
         </ReactCSSTransitionGroup>
       </AppContainer>
     );
+  }
+
+  static renderUserRole(user, equipo) {
+    const role = equipo.data._roles[user.uid];
+    return (
+      <div className={`rounded small shadow px-2 bg-primary text-light ${this.getRoleCls(role)}`}>
+        { role }
+      </div>
+    );
+  }
+
+  static integrantesTexto(equipo) {
+    const cant = Object.keys(equipo.data._roles).length;
+    if (cant === 1) {
+      return '1 integrante';
+    }
+    return `${cant} integrantes`;
+  }
+
+  static getRoleCls(role) {
+    return {
+      integrante: 'bg-primary',
+      owner: 'bg-success',
+    }[role];
   }
 }

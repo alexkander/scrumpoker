@@ -3,7 +3,7 @@ import React, { Component } from 'react';
 export default class AppContainer extends Component {
   render() {
     const {
-      children, theme, align, style, dir, position,
+      children, theme, align, style, dir, position, className,
     } = {
       theme: '', align: '', style: {}, dir: 'column', position: 'relative', ...this.props,
     };
@@ -18,7 +18,7 @@ export default class AppContainer extends Component {
     return (
       <div
         style={{ ...style }}
-        className={`d-flex w-100 h-100 ${positionCls} ${dirCls} ${alignItemsCls} ${justifyContentCls} ${bgCls} ${textCls}`}
+        className={`d-flex w-100 h-100 ${positionCls} ${dirCls} ${alignItemsCls} ${justifyContentCls} ${bgCls} ${textCls} ${className}`}
       >
         {children}
       </div>
