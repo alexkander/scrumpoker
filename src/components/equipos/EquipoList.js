@@ -3,13 +3,10 @@ import * as firebase from 'firebase';
 import ReactCSSTransitionGroup from 'react-addons-css-transition-group';
 import SwipeToDelete from 'react-swipe-to-delete-component';
 import { Link } from 'react-router-dom';
+import { Layout, List, Avatar } from 'antd';
 
 import AppFirebaseComponent from '../AppFirebaseComponent';
-import AppContainer from '../AppContainer';
 import AppLoading from '../AppLoading';
-import AppSquare from '../AppSquare';
-import EquipoAddButton from './EquipoAddButton';
-import EquipoForm from './EquipoForm';
 
 import 'react-swipe-to-delete-component/dist/swipe-to-delete.css';
 
@@ -86,55 +83,63 @@ export default class EquipoList extends AppFirebaseComponent {
       items.push(<AppLoading key="AppLoading" />);
     } else {
       items.push(
-        <div key="EquiposItems" className="w-100 h-100 position-relative">
-          <div className="list-group list-group-flush">
-            { listado.map(item => (
-              <SwipeToDelete key={`equipo-${item.id}`}>
-                <Link className="d-flex align-items-center bg-dark text-light list-group-item list-group-item-action rounded-0 p-0" to={`equipo/${item.id}`}>
-                  <div>
-                    <AppSquare size="5rem" rounded={false} shadow={false}>
-                      <i className="fas fa-users fa-2x" />
-                    </AppSquare>
-                  </div>
-                  <div className="flex-grow-1 pr-3 py-3 text-truncate">
-                    <div className="text-truncate">
-                      {`${item.data.nombre}`}
-                    </div>
-                    <div className="text-truncate">
-                      <small>{`${this.constructor.integrantesTexto(item)}`}</small>
-                    </div>
-                  </div>
-                  <div className="py-3 pr-3">
-                    { this.constructor.renderUserRole(user, item) }
-                  </div>
-                </Link>
-              </SwipeToDelete>
-            )) }
-          </div>
-          <EquipoAddButton onClick={() => this.openModalAddEquipo()} />
-          <EquipoForm ref="form" />
-        </div>,
+        <List
+          className="text-light"
+          key="List"
+          itemLayout="vertical"
+          header={<div>Equipos</div>}
+          bordered
+          dataSource={listado}
+          renderItem={item => this.constructor.renderItem(item, user)}
+          style={styles.list}
+        />,
       );
     }
     return (
-      <AppContainer>
+      <Layout.Content style={styles.content}>
         <ReactCSSTransitionGroup
           transitionName="fade"
           transitionEnterTimeout={100}
           transitionLeaveTimeout={100}
-          className="w-100 h-100"
+          style={styles.transitions}
         >
           {items}
         </ReactCSSTransitionGroup>
-      </AppContainer>
+      </Layout.Content>
+    );
+  }
+
+  static renderItem(item, user) {
+    return (
+      <SwipeToDelete key={`equipo-${item.id}`}>
+        <Link to={`equipo/${item.id}`} style={styles.link}>
+          <List.Item
+            className="bg-dark text-light"
+            extra={this.renderUserRole(user, item)}
+          >
+            <List.Item.Meta
+              avatar={<Avatar size="large" icon="team" />}
+              style={styles.itemMeta}
+              description={(
+                <div className="text-light">
+                  <div>{item.data.nombre}</div>
+                  <div><small>{`${this.integrantesTexto(item)}`}</small></div>
+                </div>
+              )}
+            />
+          </List.Item>
+        </Link>
+      </SwipeToDelete>
     );
   }
 
   static renderUserRole(user, equipo) {
     const role = equipo.data._roles[user.uid];
     return (
-      <div className={`rounded small shadow px-2 bg-primary text-light ${this.getRoleCls(role)}`}>
-        { role }
+      <div style={{ alignItems: 'center', display: 'flex', height: '100%' }}>
+        <div className={`rounded small shadow px-2 bg-primary text-light ${this.getRoleCls(role)}`}>
+          { role }
+        </div>
       </div>
     );
   }
@@ -154,3 +159,23 @@ export default class EquipoList extends AppFirebaseComponent {
     }[role];
   }
 }
+
+const styles = {
+  content: {
+    height: '100%',
+  },
+  transitions: {
+    height: '100%',
+    display: 'block',
+  },
+  itemMeta: {
+    marginBottom: 0,
+    alignItems: 'center',
+  },
+  list: {
+    border: 'none',
+    borderRadius: 'none',
+  },
+  link: {
+  },
+};

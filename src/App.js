@@ -1,22 +1,111 @@
 import React, { Component } from 'react';
 import * as firebase from 'firebase';
-import Notifications from 'react-notify-toast';
+import { HashRouter, Route } from 'react-router-dom';
+import ReactCSSTransitionGroup from 'react-addons-css-transition-group';
+import { Layout, message } from 'antd';
 
-import AppContainer from './components/AppContainer';
-import AppNav from './navigations/AppNav';
+import AppLoading from './components/AppLoading';
+
+import ScreenLanding from './screens/ScreenLanding';
+import ScreenEquipoList from './screens/equipos/ScreenEquipoList';
+import ScreenEquipoDetail from './screens/equipos/ScreenEquipoDetail';
 
 import firebaseConfig from './utils/firebaseConfig';
 
 firebase.initializeApp(firebaseConfig);
 firebase.firestore().settings({ timestampsInSnapshots: true });
 
+
 export default class App extends Component {
+  constructor() {
+    super();
+    this.state = {
+      isLogged: false,
+      loaded: false,
+      user: null,
+    };
+  }
+
+  async componentDidMount() {
+    await firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        firebase.firestore().collection('usuarios').doc(user.uid)
+          .set({
+            uid: user.uid,
+            email: user.email,
+            photoURL: user.photoURL,
+            displayName: user.displayName,
+          }, { merge: true })
+          .catch((error) => {
+            console.error(error);
+            message.error(error.message);
+            return this.logout();
+          });
+      }
+      this.setState({
+        user,
+        isLogged: !!user,
+        loaded: true,
+      });
+    });
+  }
+
+  logout() {
+    return firebase.auth().signOut().then(() => {
+      message.success('Has cerrado sesión correctamente');
+    }).catch((error) => {
+      message.error(error.message);
+    });
+  }
+
   render() {
+    const { isLogged, loaded, user } = this.state;
+    const items = [];
+
+    if (!loaded) {
+      items.push(
+        <AppLoading key="AppLoading" />,
+      );
+    } else if (!isLogged) {
+      items.push(
+        <ScreenLanding key="ScreenLanding" />,
+      );
+    } else {
+      items.push(
+        <HashRouter key="HashRouter" forceRefresh={false}>
+          <div style={styles.hasRouterInner}>
+            <Route exact path="/" render={() => <ScreenEquipoList user={user} />} />
+            <Route path="/equipo/:equipoId" render={props => <ScreenEquipoDetail user={user} {...props} />} />
+          </div>
+        </HashRouter>,
+      );
+    }
     return (
-      <AppContainer theme="dark:light">
-        <AppNav />
-        <Notifications />
-      </AppContainer>
+      <Layout style={styles.layout} className="bg-dark text-light">
+        <ReactCSSTransitionGroup
+          transitionName="fade"
+          transitionEnterTimeout={100}
+          transitionLeaveTimeout={100}
+          style={styles.transitions}
+        >
+          {items}
+        </ReactCSSTransitionGroup>
+      </Layout>
     );
   }
 }
+
+const styles = {
+  layout: {
+    height: '100%',
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  transitions: {
+    height: '100%',
+    display: 'block',
+  },
+  hasRouterInner: {
+    height: '100%',
+  },
+};

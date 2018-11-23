@@ -1,8 +1,6 @@
 import React, { Component } from 'react';
 import { createBrowserHistory } from 'history';
-
-import AppButton from '../AppButton';
-import AppNavbar from '../AppNavbar';
+import { Layout, Button } from 'antd';
 
 const history = createBrowserHistory();
 
@@ -23,32 +21,39 @@ export default class EquipoDetailNavbar extends Component {
   render() {
     const { equipo } = this.state;
     return (
-      <AppNavbar>
-        <div className="pr-3">
-          <AppButton
-            theme=":light"
-            waitFinishPromise={false}
-            shadow={false}
-            onClick={e => this.onGoBack()}
-            className="btn rounded-circle p-1 bg-transparent"
-          >
-            <i className="fas fa-chevron-left" />
-          </AppButton>
-        </div>
-        <div className="navbar-brand flex-grow-1 pr-3 text-truncate">
+      <Layout.Header style={styles.header} className="bg-secondary shadow">
+        <Button
+          ghost
+          shape="circle"
+          icon="left"
+          onClick={() => this.onGoBack()}
+        />
+        <div style={styles.title}>
           {`${equipo && equipo.nombre}`}
         </div>
-        <div className="text-center">
-          <AppButton
-            theme=":light"
-            waitFinishPromise={false}
-            shadow={false}
-            className="btn rounded-circle p-1 bg-transparent"
-          >
-            <i className="fas fa-edit" />
-          </AppButton>
-        </div>
-      </AppNavbar>
+        <Button
+          ghost
+          shape="circle"
+          icon="edit"
+          onClick={e => this.logout()}
+        />
+      </Layout.Header>
     );
   }
 }
+
+const styles = {
+  header: {
+    paddingLeft: '1rem',
+    paddingRight: '1rem',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: '1rem',
+    lineHeight: 1,
+    flexGrow: 1,
+    paddingLeft: '1rem',
+  },
+};

@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
+import { Layout } from 'antd';
+
 import ProfileNavbar from '../../components/navbars/ProfileNavbar';
-import AppContainer from '../../components/AppContainer';
 import EquipoList from '../../components/equipos/EquipoList';
 
 export default class ScreenEquipoList extends Component {
@@ -18,10 +19,17 @@ export default class ScreenEquipoList extends Component {
   render() {
     const { user } = this.state;
     return (
-      <AppContainer>
+      <Layout style={styles.layout}>
         <ProfileNavbar user={user} />
         <EquipoList user={user} />
-      </AppContainer>
+      </Layout>
     );
   }
 }
+
+const styles = {
+  layout: {
+    height: '100%',
+    background: 'transparent',
+  },
+};

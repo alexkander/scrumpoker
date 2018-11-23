@@ -1,16 +1,14 @@
 import React, { Component } from 'react';
 import * as firebase from 'firebase';
-import { notify } from 'react-notify-toast';
-
-import AppSquare from '../AppSquare';
-import AppButton from '../AppButton';
-import AppNavbar from '../AppNavbar';
+import {
+  Layout, Avatar, Button, message,
+} from 'antd';
 
 export default class ProfileNavbar extends Component {
   constructor(props) {
     super(props);
     const { user } = props;
-    this.state = { user };
+    this.state = { user, loading: false };
   }
 
   componentWillReceiveProps(nextProps) {
@@ -19,43 +17,49 @@ export default class ProfileNavbar extends Component {
   }
 
   async logout() {
+    this.setState({ loading: true });
     try {
       await firebase.auth().signOut();
-      notify.show('Adiós!', 'success');
+      message.success('Adiós!');
     } catch (error) {
-      notify.show(error.message, 'error');
+      message.error(error.message);
     }
+    this.setState({ loading: false });
   }
 
   render() {
-    const { user } = this.state;
+    const { user, loading } = this.state;
     return (
-      <AppNavbar>
-        <div className="pr-3">
-          <AppSquare size="3rem">
-            <img className="img-fluid d-block" alt="" src={user.photoURL} />
-          </AppSquare>
+      <Layout.Header style={styles.header} className="bg-secondary shadow">
+        <Avatar size="large" shape="square" src={user.photoURL} />
+        <div style={styles.title}>
+          <div><strong>{`${user.displayName}`}</strong></div>
+          <div><i><small>{`${user.email}`}</small></i></div>
         </div>
-        <div className="flex-grow-1 pr-3 text-truncate">
-          <div className="font-weight-bold text-truncate">
-            {`${user.displayName}`}
-          </div>
-          <div className="font-italic text-truncate small">
-            {`${user.email}`}
-          </div>
-        </div>
-        <div className="text-center">
-          <AppButton
-            theme=":light"
-            hideContentWhenWaiting
-            shadow={false}
-            onClick={e => this.logout()}
-            className="btn rounded-circle p-1 bg-transparent"
-          >
-            <i className="fas fa-power-off fa-lg" />
-          </AppButton>
-        </div>
-      </AppNavbar>
+        <Button
+          ghost
+          shape="circle"
+          icon="poweroff"
+          loading={loading}
+          onClick={e => this.logout()}
+        />
+      </Layout.Header>
     );
   }
 }
+
+const styles = {
+  header: {
+    paddingLeft: '1rem',
+    paddingRight: '1rem',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: '1rem',
+    lineHeight: 1,
+    flexGrow: 1,
+    paddingLeft: '1rem',
+  },
+};

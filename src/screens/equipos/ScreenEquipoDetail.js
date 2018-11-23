@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
-import AppContainer from '../../components/AppContainer';
+import { Layout } from 'antd';
+
 import EquipoDetailNavbar from '../../components/equipos/EquipoDetailNavbar';
 import EquipoDetail from '../../components/equipos/EquipoDetail';
 
@@ -23,10 +24,17 @@ export default class ScreenEquipoDetail extends Component {
   render() {
     const { user, equipoId } = this.state;
     return (
-      <AppContainer>
+      <Layout style={styles.layout}>
         <EquipoDetailNavbar ref="equipoDetailNavBar" />
         <EquipoDetail user={user} equipoId={equipoId} onChange={equipo => this.setEquipo(equipo)} />
-      </AppContainer>
+      </Layout>
     );
   }
 }
+
+const styles = {
+  layout: {
+    height: '100%',
+    background: 'transparent',
+  },
+};

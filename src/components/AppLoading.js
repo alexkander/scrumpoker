@@ -1,13 +1,23 @@
-import React, { Component } from 'react';
-
-import AppContainer from './AppContainer';
+import React,
+{ Component } from 'react';
+import { Layout } from 'antd';
 
 export default class AppLoading extends Component {
   render() {
     return (
-      <AppContainer align="center:center">
+      <Layout.Content style={styles.content}>
         <i className="fas fa-spinner fa-spin fa-3x" />
-      </AppContainer>
+      </Layout.Content>
     );
   }
 }
+
+const styles = {
+  content: {
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+};

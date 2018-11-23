@@ -1,10 +1,9 @@
 import React from 'react';
 import * as firebase from 'firebase';
+import { Layout } from 'antd';
 
 import AppFirebaseComponent from '../AppFirebaseComponent';
-import AppContainer from '../AppContainer';
 import AppLoading from '../AppLoading';
-import AppSquare from '../AppSquare';
 
 export default class EquipoDetail extends AppFirebaseComponent {
   constructor(props) {
@@ -79,17 +78,17 @@ export default class EquipoDetail extends AppFirebaseComponent {
     const { loaded, equipo, miembros } = this.state;
     if (!loaded) {
       return (
-        <AppContainer>
+        <Layout.Content style={styles.content}>
           <AppLoading />
-        </AppContainer>
+        </Layout.Content>
       );
     }
     return (
-      <AppContainer>
-        <div className="d-flex flex-wrap pl-3 pt-3 flex-grownavbar-brand">
+      <Layout.Content style={styles.content}>
+        <div className="pl-3 pt-3">
           { this.constructor.renderMembers(equipo, miembros) }
         </div>
-      </AppContainer>
+      </Layout.Content>
     );
   }
 
@@ -97,12 +96,16 @@ export default class EquipoDetail extends AppFirebaseComponent {
     return miembros.map(miembro => (
       <div
         key={`equipo-miembro-${miembro.data.uid}`}
-        className="w-50 pr-3 pb-3 position-relative"
       >
-        <AppSquare>
-          <img className="img-fluid d-block" alt="" src={miembro.data.photoURL} />
-        </AppSquare>
+        {miembro.data.displayName}
       </div>
     ));
   }
 }
+
+
+const styles = {
+  content: {
+    height: '100%',
+  },
+};
