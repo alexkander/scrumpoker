@@ -12,6 +12,8 @@ import ScreenEquipoDetail from './screens/equipos/ScreenEquipoDetail';
 
 import firebaseConfig from './utils/firebaseConfig';
 
+import { colors } from './utils/styles';
+
 firebase.initializeApp(firebaseConfig);
 firebase.firestore().settings({ timestampsInSnapshots: true });
 
@@ -81,7 +83,7 @@ export default class App extends Component {
       );
     }
     return (
-      <Layout style={styles.layout} className="bg-dark text-light">
+      <Layout style={styles.layout}>
         <ReactCSSTransitionGroup
           transitionName="fade"
           transitionEnterTimeout={100}
@@ -97,6 +99,8 @@ export default class App extends Component {
 
 const styles = {
   layout: {
+    color: colors.light,
+    backgroundColor: colors.dark,
     height: '100%',
     overflow: 'hidden',
     position: 'relative',

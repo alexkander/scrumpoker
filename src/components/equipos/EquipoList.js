@@ -7,6 +7,7 @@ import { Layout, List, Avatar } from 'antd';
 
 import AppFirebaseComponent from '../AppFirebaseComponent';
 import AppLoading from '../AppLoading';
+import { colors, cls } from '../../utils/styles';
 
 import 'react-swipe-to-delete-component/dist/swipe-to-delete.css';
 
@@ -84,7 +85,6 @@ export default class EquipoList extends AppFirebaseComponent {
     } else {
       items.push(
         <List
-          className="text-light"
           key="List"
           itemLayout="vertical"
           header={<div>Equipos</div>}
@@ -112,16 +112,16 @@ export default class EquipoList extends AppFirebaseComponent {
   static renderItem(item, user) {
     return (
       <SwipeToDelete key={`equipo-${item.id}`}>
-        <Link to={`equipo/${item.id}`} style={styles.link}>
+        <Link to={`equipo/${item.id}`}>
           <List.Item
-            className="bg-dark text-light"
+            style={styles.item}
             extra={this.renderUserRole(user, item)}
           >
             <List.Item.Meta
               avatar={<Avatar size="large" icon="team" />}
               style={styles.itemMeta}
               description={(
-                <div className="text-light">
+                <div style={styles.itemMetaInner}>
                   <div>{item.data.nombre}</div>
                   <div><small>{`${this.integrantesTexto(item)}`}</small></div>
                 </div>
@@ -136,8 +136,8 @@ export default class EquipoList extends AppFirebaseComponent {
   static renderUserRole(user, equipo) {
     const role = equipo.data._roles[user.uid];
     return (
-      <div style={{ alignItems: 'center', display: 'flex', height: '100%' }}>
-        <div className={`rounded small shadow px-2 bg-primary text-light ${this.getRoleCls(role)}`}>
+      <div style={styles.roleWrapper}>
+        <div style={this.getRoleStyles(role)}>
           { role }
         </div>
       </div>
@@ -152,11 +152,11 @@ export default class EquipoList extends AppFirebaseComponent {
     return `${cant} integrantes`;
   }
 
-  static getRoleCls(role) {
+  static getRoleStyles(role) {
     return {
-      integrante: 'bg-primary',
-      owner: 'bg-success',
-    }[role];
+      ...styles.role,
+      ...styles.roles[role],
+    };
   }
 }
 
@@ -168,14 +168,41 @@ const styles = {
     height: '100%',
     display: 'block',
   },
+  item: {
+    color: colors.light,
+    backgroundColor: colors.dark,
+  },
   itemMeta: {
     marginBottom: 0,
     alignItems: 'center',
   },
+  itemMetaInner: {
+    color: colors.light,
+  },
   list: {
+    color: colors.light,
     border: 'none',
     borderRadius: 'none',
   },
-  link: {
+  roleWrapper: {
+    alignItems: 'center',
+    display: 'flex',
+    height: '100%',
+  },
+  role: {
+    ...cls.shadow,
+    ...cls.rounded,
+    ...cls.small,
+    color: colors.light,
+    paddingLeft: '1rem',
+    paddingRight: '1rem',
+  },
+  roles: {
+    integrante: {
+      backgroundColor: colors.primary,
+    },
+    owner: {
+      backgroundColor: colors.success,
+    },
   },
 };

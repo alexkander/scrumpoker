@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { createBrowserHistory } from 'history';
 import { Layout, Button } from 'antd';
+import { colors, cls } from '../../utils/styles';
 
 const history = createBrowserHistory();
 
@@ -21,7 +22,7 @@ export default class EquipoDetailNavbar extends Component {
   render() {
     const { equipo } = this.state;
     return (
-      <Layout.Header style={styles.header} className="bg-secondary shadow">
+      <Layout.Header style={styles.header}>
         <Button
           ghost
           shape="circle"
@@ -44,6 +45,8 @@ export default class EquipoDetailNavbar extends Component {
 
 const styles = {
   header: {
+    ...cls.shadow,
+    backgroundColor: colors.secondary,
     paddingLeft: '1rem',
     paddingRight: '1rem',
     display: 'flex',

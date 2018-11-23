@@ -1,12 +1,13 @@
 import React,
 { Component } from 'react';
 import { Layout } from 'antd';
+import Fa from './Fa';
 
 export default class AppLoading extends Component {
   render() {
     return (
       <Layout.Content style={styles.content}>
-        <i className="fas fa-spinner fa-spin fa-3x" />
+        <Fa icon="fas:spinner:spin" style={styles.icon} />
       </Layout.Content>
     );
   }
@@ -19,5 +20,8 @@ const styles = {
     height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  icon: {
+    fontSize: '3rem',
   },
 };

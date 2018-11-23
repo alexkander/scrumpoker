@@ -85,7 +85,7 @@ export default class EquipoDetail extends AppFirebaseComponent {
     }
     return (
       <Layout.Content style={styles.content}>
-        <div className="pl-3 pt-3">
+        <div style={styles.membersWrapper}>
           { this.constructor.renderMembers(equipo, miembros) }
         </div>
       </Layout.Content>
@@ -107,5 +107,9 @@ export default class EquipoDetail extends AppFirebaseComponent {
 const styles = {
   content: {
     height: '100%',
+  },
+  membersWrapper: {
+    paddingLeft: '1rem',
+    paddingTop: '1rem',
   },
 };

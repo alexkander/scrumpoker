@@ -1,6 +1,8 @@
 import React, { Component } from 'react';
 import * as firebase from 'firebase';
 import { Layout, Button, message } from 'antd';
+import { colors } from '../utils/styles';
+import Fa from '../components/Fa';
 
 export default class ScreenLanding extends Component {
   constructor() {
@@ -23,8 +25,8 @@ export default class ScreenLanding extends Component {
     const { loading } = this.state;
     return (
       <Layout.Content style={styles.content}>
-        <i className="fas fa-users fa-10x text-secondary" />
-        <div className="h2 py-3">Scrum Cards</div>
+        <Fa icon="fas:users" style={styles.icon} />
+        <div style={styles.title}>Scrum Cards</div>
         <Button
           size="large"
           type="default"
@@ -46,5 +48,14 @@ const styles = {
     height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  icon: {
+    color: colors.secondary,
+    fontSize: '10rem',
+  },
+  title: {
+    fontSize: '2rem',
+    paddingTop: '1.5rem',
+    paddingBottom: '1.5rem',
   },
 };

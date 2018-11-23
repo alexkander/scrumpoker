@@ -4,6 +4,8 @@ import {
   Layout, Avatar, Button, message,
 } from 'antd';
 
+import { colors, cls } from '../../utils/styles';
+
 export default class ProfileNavbar extends Component {
   constructor(props) {
     super(props);
@@ -30,7 +32,7 @@ export default class ProfileNavbar extends Component {
   render() {
     const { user, loading } = this.state;
     return (
-      <Layout.Header style={styles.header} className="bg-secondary shadow">
+      <Layout.Header style={styles.header}>
         <Avatar size="large" shape="square" src={user.photoURL} />
         <div style={styles.title}>
           <div><strong>{`${user.displayName}`}</strong></div>
@@ -50,6 +52,8 @@ export default class ProfileNavbar extends Component {
 
 const styles = {
   header: {
+    ...cls.shadow,
+    backgroundColor: colors.secondary,
     paddingLeft: '1rem',
     paddingRight: '1rem',
     display: 'flex',

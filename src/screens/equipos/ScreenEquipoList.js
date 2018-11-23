@@ -3,6 +3,7 @@ import { Layout } from 'antd';
 
 import ProfileNavbar from '../../components/navbars/ProfileNavbar';
 import EquipoList from '../../components/equipos/EquipoList';
+import EquipoAddButton from '../../components/equipos/EquipoAddButton';
 
 export default class ScreenEquipoList extends Component {
   constructor(props) {
@@ -22,6 +23,7 @@ export default class ScreenEquipoList extends Component {
       <Layout style={styles.layout}>
         <ProfileNavbar user={user} />
         <EquipoList user={user} />
+        <EquipoAddButton />
       </Layout>
     );
   }
