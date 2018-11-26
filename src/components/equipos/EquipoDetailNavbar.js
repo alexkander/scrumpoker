@@ -23,21 +23,25 @@ export default class EquipoDetailNavbar extends Component {
     const { equipo } = this.state;
     return (
       <Layout.Header style={styles.header}>
-        <Button
-          ghost
-          shape="circle"
-          icon="left"
-          onClick={() => this.onGoBack()}
-        />
+        <div>
+          <Button
+            ghost
+            shape="circle"
+            icon="left"
+            onClick={() => this.onGoBack()}
+          />
+        </div>
         <div style={styles.title}>
           {`${equipo && equipo.nombre}`}
         </div>
-        <Button
-          ghost
-          shape="circle"
-          icon="edit"
-          onClick={e => this.logout()}
-        />
+        <div>
+          <Button
+            ghost
+            shape="circle"
+            icon="edit"
+            onClick={e => this.logout()}
+          />
+        </div>
       </Layout.Header>
     );
   }
@@ -54,9 +58,11 @@ const styles = {
     justifyContent: 'center',
   },
   title: {
+    ...cls.truncate,
     fontSize: '1rem',
     lineHeight: 1,
     flexGrow: 1,
     paddingLeft: '1rem',
+    paddingRight: '1rem',
   },
 };

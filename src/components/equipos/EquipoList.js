@@ -113,17 +113,17 @@ export default class EquipoList extends AppFirebaseComponent {
     return (
       <SwipeToDelete key={`equipo-${item.id}`}>
         <Link to={`equipo/${item.id}`}>
-          <List.Item
-            style={styles.item}
-            extra={this.renderUserRole(user, item)}
-          >
+          <List.Item style={styles.item}>
             <List.Item.Meta
-              avatar={<Avatar size="large" icon="team" />}
               style={styles.itemMeta}
               description={(
-                <div style={styles.itemMetaInner}>
-                  <div>{item.data.nombre}</div>
-                  <div><small>{`${this.integrantesTexto(item)}`}</small></div>
+                <div style={styles.itemInner}>
+                  <div><Avatar size="large" icon="team" /></div>
+                  <div style={styles.itemContent}>
+                    <div style={styles.itemNombre}>{`${item.data.nombre}`}</div>
+                    <div style={styles.itemIntegrantes}>{`${this.integrantesTexto(item)}`}</div>
+                  </div>
+                  <div>{this.renderUserRole(user, item)}</div>
                 </div>
               )}
             />
@@ -173,11 +173,24 @@ const styles = {
     backgroundColor: colors.dark,
   },
   itemMeta: {
-    marginBottom: 0,
+    margin: 0,
+  },
+  itemInner: {
+    display: 'flex',
     alignItems: 'center',
   },
-  itemMetaInner: {
+  itemContent: {
+    ...cls.truncate,
     color: colors.light,
+    flexGrow: 1,
+    paddingLeft: '1rem',
+    paddingRight: '1rem',
+  },
+  itemNombre: {
+    ...cls.truncate,
+  },
+  itemIntegrantes: {
+    ...cls.truncate,
   },
   list: {
     color: colors.light,
@@ -194,8 +207,8 @@ const styles = {
     ...cls.rounded,
     ...cls.small,
     color: colors.light,
-    paddingLeft: '1rem',
-    paddingRight: '1rem',
+    paddingLeft: '0.5rem',
+    paddingRight: '0.5rem',
   },
   roles: {
     integrante: {

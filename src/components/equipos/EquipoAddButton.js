@@ -3,13 +3,14 @@ import { Button } from 'antd';
 
 export default class EquipoAddButton extends Component {
   render() {
+    const { onClick } = this.props;
     return (
       <Button
-        ghost
         size="large"
         shape="circle"
         icon="plus"
         style={styles.button}
+        onClick={() => onClick(true)}
       />
     );
   }

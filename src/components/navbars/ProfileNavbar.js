@@ -33,18 +33,22 @@ export default class ProfileNavbar extends Component {
     const { user, loading } = this.state;
     return (
       <Layout.Header style={styles.header}>
-        <Avatar size="large" shape="square" src={user.photoURL} />
-        <div style={styles.title}>
-          <div><strong>{`${user.displayName}`}</strong></div>
-          <div><i><small>{`${user.email}`}</small></i></div>
+        <div>
+          <Avatar size="large" shape="square" src={user.photoURL} />
         </div>
-        <Button
-          ghost
-          shape="circle"
-          icon="poweroff"
-          loading={loading}
-          onClick={e => this.logout()}
-        />
+        <div style={styles.title}>
+          <div style={styles.titleNombre}>{`${user.displayName}`}</div>
+          <div style={styles.titleEmail}>{`${user.email}`}</div>
+        </div>
+        <div>
+          <Button
+            ghost
+            shape="circle"
+            icon="poweroff"
+            loading={loading}
+            onClick={e => this.logout()}
+          />
+        </div>
       </Layout.Header>
     );
   }
@@ -61,9 +65,18 @@ const styles = {
     justifyContent: 'center',
   },
   title: {
+    ...cls.truncate,
     fontSize: '1rem',
-    lineHeight: 1,
+    lineHeight: 1.5,
     flexGrow: 1,
     paddingLeft: '1rem',
+  },
+  titleNombre: {
+    ...cls.truncate,
+    fontWeight: 'bold',
+  },
+  titleEmail: {
+    ...cls.truncate,
+    ...cls.small,
   },
 };

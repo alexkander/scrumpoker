@@ -1,6 +1,9 @@
 import React from 'react';
 import * as firebase from 'firebase';
-import { Layout } from 'antd';
+import {
+  Layout, Row, Col, Avatar,
+} from 'antd';
+import { cls } from '../../utils/styles';
 
 import AppFirebaseComponent from '../AppFirebaseComponent';
 import AppLoading from '../AppLoading';
@@ -85,31 +88,65 @@ export default class EquipoDetail extends AppFirebaseComponent {
     }
     return (
       <Layout.Content style={styles.content}>
-        <div style={styles.membersWrapper}>
+        <Row style={styles.membersWrapper}>
           { this.constructor.renderMembers(equipo, miembros) }
-        </div>
+        </Row>
       </Layout.Content>
     );
   }
 
   static renderMembers(equipo, miembros) {
     return miembros.map(miembro => (
-      <div
+      <Col
         key={`equipo-miembro-${miembro.data.uid}`}
+        xs={12}
+        sm={8}
+        md={6}
+        lg={4}
+        xl={3}
+        style={styles.memberWrapper}
       >
-        {miembro.data.displayName}
-      </div>
+        <div style={styles.avatarWrapper}>
+          <span style={styles.avatarWrapperHelper} />
+          <Avatar
+            shape="square"
+            src={miembro.data.photoURL}
+            style={styles.avatar}
+          />
+        </div>
+      </Col>
     ));
   }
 }
 
-
 const styles = {
   content: {
     height: '100%',
+    overflow: 'auto',
   },
   membersWrapper: {
-    paddingLeft: '1rem',
-    paddingTop: '1rem',
+    padding: '0.5rem',
+  },
+  avatar: {
+    position: 'absolute',
+    top: '0',
+    left: '0',
+    width: '100%',
+    height: '100%',
+  },
+  memberWrapper: {
+    padding: '0.5rem',
+    position: 'relative',
+  },
+  avatarWrapper: {
+    ...cls.shadow,
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  avatarWrapperHelper: {
+    display: 'block',
+    width: '100%',
+    height: '0',
+    paddingBottom: '100%',
   },
 };

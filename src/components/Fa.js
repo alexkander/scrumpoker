@@ -16,7 +16,6 @@ export default class Fa extends Component {
     const { icon, style } = this.state;
     const [faType, ...faClasses] = icon.split(':');
     const cls = [faType, ...faClasses.map(c => `fa-${c}`)].join(' ');
-    console.log(cls);
     return (<i className={cls} style={style} />);
   }
 }

@@ -17,7 +17,6 @@ import { colors } from './utils/styles';
 firebase.initializeApp(firebaseConfig);
 firebase.firestore().settings({ timestampsInSnapshots: true });
 
-
 export default class App extends Component {
   constructor() {
     super();

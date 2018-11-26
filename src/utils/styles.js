@@ -33,4 +33,9 @@ export const cls = {
     fontSize: '80%',
     fontWeight: 400,
   },
+  truncate: {
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
 };
