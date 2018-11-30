@@ -1,13 +1,12 @@
 import React,
 { Component } from 'react';
-import { Layout } from 'antd';
-import Fa from './Fa';
+import { Layout, Spin } from 'antd';
 
 export default class AppLoading extends Component {
   render() {
     return (
       <Layout.Content style={styles.content}>
-        <Fa icon="fas:spinner:spin" style={styles.icon} />
+        <Spin size="large" />
       </Layout.Content>
     );
   }

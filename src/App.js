@@ -29,6 +29,7 @@ export default class App extends Component {
 
   async componentDidMount() {
     await firebase.auth().onAuthStateChanged((user) => {
+      console.log('user', user);
       if (user) {
         firebase.firestore().collection('usuarios').doc(user.uid)
           .set({

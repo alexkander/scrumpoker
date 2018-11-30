@@ -3,41 +3,75 @@ import {
   Form, Modal, Input, Button,
 } from 'antd';
 
+
 class EquipoFormModal extends Component {
   constructor(props) {
     super(props);
     const { visible, title } = props;
-    this.state = { visible, title };
+    this.state = { visible, title, loading: false };
   }
 
   componentWillReceiveProps(nextProps) {
-    const { visible, title } = nextProps;
-    this.setState({ visible, title });
+    const { visible } = this.state;
+    const state = { visible: nextProps.visible, title: nextProps.title };
+    if (!visible && nextProps.visible) {
+      nextProps.form.resetFields();
+      state.loading = false;
+    }
+    this.setState(state);
   }
 
-  setVisible(visible) {
-    this.setState({ visible });
+  onSubmit(e) {
+    e.preventDefault();
+    this.setState({ loading: true });
+    const { form, onSubmit } = this.props;
+    form.validateFields((err, values) => {
+      if (!err) {
+        this.setState({ loading: true });
+        onSubmit(values);
+      }
+    });
+  }
+
+  onCancel() {
+    this.setState({ visible: false });
   }
 
   render() {
-    const { onSubmit, form: { getFieldDecorator } } = this.props;
-    const { visible, title } = this.state;
+    const { form: { getFieldDecorator } } = this.props;
+    const { visible, title, loading } = this.state;
+    console.log('loading', loading);
     return (
       <Modal
         title={title}
         centered
         visible={visible}
-        onSubmit={() => onSubmit(this)}
-        onCancel={() => this.setVisible(false)}
+        onOk={e => this.onSubmit(e)}
+        onCancel={() => this.onCancel()}
+        footer={[
+          <Button
+            key="back"
+            disabled={loading}
+            onClick={() => this.onCancel()}
+          >
+            Cancelar
+          </Button>,
+          <Button
+            key="submit"
+            type="primary"
+            loading={loading}
+            onClick={e => this.onSubmit(e)}
+          >
+            Aceptar
+          </Button>,
+        ]}
       >
         <Form>
           <Form.Item
-            label="Note"
-            labelCol={{ span: 5 }}
-            wrapperCol={{ span: 12 }}
+            label="Nombre"
           >
-            {getFieldDecorator('note', {
-              rules: [{ required: true, message: 'Please input your note!' }],
+            {getFieldDecorator('nombre', {
+              rules: [{ required: true, message: 'Por favor introduzca el nombre del equipo' }],
             })(
               <Input />,
             )}
@@ -47,4 +81,5 @@ class EquipoFormModal extends Component {
     );
   }
 }
+
 export default Form.create()(EquipoFormModal);
