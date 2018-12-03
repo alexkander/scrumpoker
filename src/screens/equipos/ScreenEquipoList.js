@@ -35,6 +35,10 @@ export default class ScreenEquipoList extends Component {
     }
   }
 
+  hideModalCreate() {
+    this.setState({ visibleModal: false });
+  }
+
   render() {
     const { user, visibleModal } = this.state;
     return (
@@ -51,7 +55,9 @@ export default class ScreenEquipoList extends Component {
         <EquipoFormModal
           title="Crear equipo"
           visible={visibleModal}
-          onSubmit={modal => this.createTeam(modal)}
+          data={{}}
+          onCancel={() => this.hideModalCreate()}
+          onSubmit={values => this.createTeam(values)}
         />
       </Layout>
     );

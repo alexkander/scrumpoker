@@ -7,13 +7,19 @@ import {
 class EquipoFormModal extends Component {
   constructor(props) {
     super(props);
-    const { visible, title } = props;
-    this.state = { visible, title, loading: false };
+    const { visible, title, data } = props;
+    this.state = {
+      visible, title, data, loading: false,
+    };
   }
 
   componentWillReceiveProps(nextProps) {
     const { visible } = this.state;
-    const state = { visible: nextProps.visible, title: nextProps.title };
+    const state = {
+      data: nextProps.data,
+      visible: nextProps.visible,
+      title: nextProps.title,
+    };
     if (!visible && nextProps.visible) {
       nextProps.form.resetFields();
       state.loading = false;
@@ -33,26 +39,28 @@ class EquipoFormModal extends Component {
     });
   }
 
-  onCancel() {
-    this.setState({ visible: false });
+  onCancel(e) {
+    const { onCancel } = this.props;
+    onCancel(e);
   }
 
   render() {
     const { form: { getFieldDecorator } } = this.props;
-    const { visible, title, loading } = this.state;
-    console.log('loading', loading);
+    const {
+      visible, title, loading, data,
+    } = this.state;
     return (
       <Modal
         title={title}
         centered
         visible={visible}
         onOk={e => this.onSubmit(e)}
-        onCancel={() => this.onCancel()}
+        onCancel={e => this.onCancel(e)}
         footer={[
           <Button
             key="back"
             disabled={loading}
-            onClick={() => this.onCancel()}
+            onClick={e => this.onCancel(e)}
           >
             Cancelar
           </Button>,
@@ -71,6 +79,7 @@ class EquipoFormModal extends Component {
             label="Nombre"
           >
             {getFieldDecorator('nombre', {
+              initialValue: data.nombre,
               rules: [{ required: true, message: 'Por favor introduzca el nombre del equipo' }],
             })(
               <Input />,

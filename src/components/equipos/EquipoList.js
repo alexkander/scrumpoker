@@ -9,6 +9,7 @@ import {
 import AppFirebaseComponent from '../AppFirebaseComponent';
 import AppLoading from '../AppLoading';
 import { colors } from '../../utils/styles';
+import EquipoFormModal from './EquipoFormModal';
 
 import './EquipoList.scss';
 
@@ -19,7 +20,7 @@ export default class EquipoList extends AppFirebaseComponent {
     this.listadoData = {};
     this.listadoIds = [];
     this.state = {
-      user, listado: [], loaded: false, eliminar: false, eliminando: false,
+      user, listado: [], loaded: false, eliminar: false, editar: false,
     };
     this.count = 0;
   }
@@ -78,7 +79,7 @@ export default class EquipoList extends AppFirebaseComponent {
   onItemAction({ key, domEvent }, item) {
     domEvent.stopPropagation();
     if (key === '1') {
-      // this.setState({ eliminar: true });
+      this.setState({ editar: item });
     } else if (key === '2') {
       this.setState({ eliminar: item });
     }
@@ -97,8 +98,24 @@ export default class EquipoList extends AppFirebaseComponent {
     }
   }
 
+  async actualizarItem(values, item) {
+    console.log(values);
+    try {
+      await firebase.firestore().collection('equipos').doc(item.id)
+        .set({ ...values }, { merge: true });
+      message.warning('Equipo actualizado!');
+      this.setState({ editar: false });
+    } catch (error) {
+      message.error(error.message);
+    }
+  }
+
   hideModalEliminar() {
     this.setState({ eliminar: false });
+  }
+
+  hideModalEditar() {
+    this.setState({ editar: false });
   }
 
   renderItemActions(user, item) {
@@ -147,6 +164,18 @@ export default class EquipoList extends AppFirebaseComponent {
     );
   }
 
+  renderModalEditar(item) {
+    return (
+      <EquipoFormModal
+        title="Editar equipo"
+        visible={!!item}
+        data={{ ...item.data }}
+        onCancel={() => this.hideModalEditar()}
+        onSubmit={values => this.actualizarItem(values, item)}
+      />
+    );
+  }
+
   renderItem(user, item) {
     return (
       <Link
@@ -168,16 +197,15 @@ export default class EquipoList extends AppFirebaseComponent {
               </div>
             )}
           />
-          {/* <div>
-            {
-          </div> */}
         </List.Item>
       </Link>
     );
   }
 
   renderList() {
-    const { user, listado, eliminar } = this.state;
+    const {
+      user, listado, eliminar, editar,
+    } = this.state;
     return (
       <Layout.Content
         key="List"
@@ -186,6 +214,7 @@ export default class EquipoList extends AppFirebaseComponent {
       >
         <div style={styles.listHeader}>Equipo</div>
         {this.renderModalEliminar(eliminar)}
+        {this.renderModalEditar(editar)}
         <List
           itemLayout="horizontal"
           bordered
