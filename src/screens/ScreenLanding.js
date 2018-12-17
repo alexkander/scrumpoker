@@ -6,7 +6,7 @@ import { connect } from 'react-redux';
 import { colors } from '../utils/styles';
 import Fa from '../components/Fa';
 
-@connect class ScreenLanding extends Component {
+class ScreenLanding extends Component {
   constructor() {
     super();
     this.state = { loading: false };
