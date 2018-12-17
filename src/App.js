@@ -4,6 +4,12 @@ import { HashRouter, Route } from 'react-router-dom';
 import ReactCSSTransitionGroup from 'react-addons-css-transition-group';
 import { Layout, message } from 'antd';
 
+import { createStore, applyMiddleware } from 'redux';
+import { Provider } from 'react-redux';
+import logger from 'redux-logger';
+import thunk from 'redux-thunk';
+import promise from 'redux-promise-middleware';
+import axios from 'axios';
 import AppLoading from './components/AppLoading';
 
 import ScreenLanding from './screens/ScreenLanding';
@@ -14,8 +20,42 @@ import firebaseConfig from './utils/firebaseConfig';
 
 import { colors } from './utils/styles';
 
+
 firebase.initializeApp(firebaseConfig);
 firebase.firestore().settings({ timestampsInSnapshots: true });
+
+const initialState = {
+  fetching: false,
+  fetched: false,
+  users: [],
+  error: null,
+};
+
+const reducer = (state = initialState, action) => {
+  if (action.type === 'FETCH_USERS_PENDING') {
+    return { ...state, fetching: true };
+  }
+  if (action.type === 'FETCH_USERS_REJECTED') {
+    return { ...state, fetching: false, error: action.payload };
+  }
+  if (action.type === 'FETCH_USERS_FULFILLED') {
+    return {
+      ...state,
+      fetching: false,
+      fetched: true,
+      users: action.payload,
+    };
+  }
+  return state;
+};
+
+const middleware = applyMiddleware(promise(), thunk, logger);
+const store = createStore(reducer, middleware);
+
+store.dispatch({
+  type: 'FETCH_USERS',
+  payload: axios.get('http://rest.learncode.academy/api/wstern/users'),
+});
 
 export default class App extends Component {
   constructor() {
@@ -83,16 +123,18 @@ export default class App extends Component {
       );
     }
     return (
-      <Layout style={styles.layout}>
-        <ReactCSSTransitionGroup
-          transitionName="fade"
-          transitionEnterTimeout={100}
-          transitionLeaveTimeout={100}
-          style={styles.transitions}
-        >
-          {items}
-        </ReactCSSTransitionGroup>
-      </Layout>
+      <Provider store={store}>
+        <Layout style={styles.layout}>
+          <ReactCSSTransitionGroup
+            transitionName="fade"
+            transitionEnterTimeout={100}
+            transitionLeaveTimeout={100}
+            style={styles.transitions}
+          >
+            {items}
+          </ReactCSSTransitionGroup>
+        </Layout>
+      </Provider>
     );
   }
 }

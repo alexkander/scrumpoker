@@ -1,10 +1,12 @@
 import React, { Component } from 'react';
 import * as firebase from 'firebase';
 import { Layout, Button, message } from 'antd';
+import { connect } from 'react-redux';
+
 import { colors } from '../utils/styles';
 import Fa from '../components/Fa';
 
-export default class ScreenLanding extends Component {
+@connect class ScreenLanding extends Component {
   constructor() {
     super();
     this.state = { loading: false };
@@ -13,7 +15,8 @@ export default class ScreenLanding extends Component {
   async googleLoginIn() {
     this.setState({ loading: true });
     try {
-      await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
+      const result = await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
+      console.log('result', result);
       message.success('Bienvenido');
     } catch (error) {
       message.error(error.message);
@@ -59,3 +62,6 @@ const styles = {
     paddingBottom: '1.5rem',
   },
 };
+
+
+export default ScreenLanding;
