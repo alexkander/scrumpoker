@@ -7,13 +7,13 @@ import EquipoDetail from '../../components/equipos/EquipoDetail';
 export default class ScreenEquipoDetail extends Component {
   constructor(props) {
     super(props);
-    const { user, match: { params: { equipoId } } } = props;
-    this.state = { user, equipoId };
+    const { match: { params: { equipoId } } } = props;
+    this.state = { equipoId };
   }
 
   componentWillReceiveProps(nextProps) {
-    const { user, match: { params: { equipoId } } } = nextProps;
-    this.setState({ user, equipoId });
+    const { match: { params: { equipoId } } } = nextProps;
+    this.setState({ equipoId });
   }
 
   setEquipo(equipo) {
@@ -22,11 +22,14 @@ export default class ScreenEquipoDetail extends Component {
   }
 
   render() {
-    const { user, equipoId } = this.state;
+    const { equipoId } = this.state;
     return (
       <Layout style={styles.layout}>
         <EquipoDetailNavbar ref="equipoDetailNavBar" />
-        <EquipoDetail user={user} equipoId={equipoId} onChange={equipo => this.setEquipo(equipo)} />
+        <EquipoDetail
+          equipoId={equipoId}
+          onChange={equipo => this.setEquipo(equipo)}
+        />
       </Layout>
     );
   }

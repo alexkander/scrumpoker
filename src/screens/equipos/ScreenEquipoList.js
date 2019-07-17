@@ -1,62 +1,49 @@
 import React, { Component } from 'react';
 import * as firebase from 'firebase';
+import { connect } from 'react-redux';
 import { Layout, Button, message } from 'antd';
 
 import ProfileNavbar from '../../components/navbars/ProfileNavbar';
 import EquipoList from '../../components/equipos/EquipoList';
 import EquipoFormModal from '../../components/equipos/EquipoFormModal';
 
-export default class ScreenEquipoList extends Component {
+class ScreenEquipoList extends Component {
   constructor(props) {
     super(props);
-    const { user } = props;
-    this.state = { user, visibleModal: false };
-  }
-
-  componentWillReceiveProps(nextProps) {
-    const { user } = nextProps;
-    this.setState({ user });
-  }
-
-  showCreateModal() {
-    this.setState({ visibleModal: true });
+    this.state = { modalCreateTeamVisible: false };
   }
 
   async createTeam(values) {
-    const { user } = this.state;
+    const { user } = this.props;
     const data = { ...values, _roles: { [user.uid]: 'owner' } };
 
     try {
       await firebase.firestore().collection('equipos').add(data);
       message.success('Equipo creado!');
-      this.setState({ visibleModal: false });
+      this.setState({ modalCreateTeamVisible: false });
     } catch (error) {
       message.error(error.message);
     }
   }
 
-  hideModalCreate() {
-    this.setState({ visibleModal: false });
-  }
-
   render() {
-    const { user, visibleModal } = this.state;
+    const { modalCreateTeamVisible } = this.state;
     return (
       <Layout style={styles.layout}>
-        <ProfileNavbar user={user} />
-        <EquipoList user={user} />
+        <ProfileNavbar />
+        <EquipoList />
         <Button
           size="large"
           shape="circle"
           icon="plus"
           style={styles.button}
-          onClick={() => this.showCreateModal()}
+          onClick={() => this.setState({ modalCreateTeamVisible: true })}
         />
         <EquipoFormModal
           title="Crear equipo"
-          visible={visibleModal}
+          visible={modalCreateTeamVisible}
           data={{}}
-          onCancel={() => this.hideModalCreate()}
+          onCancel={() => this.setState({ modalCreateTeamVisible: false })}
           onSubmit={values => this.createTeam(values)}
         />
       </Layout>
@@ -76,3 +63,5 @@ const styles = {
     zIndex: 2,
   },
 };
+
+export default connect(store => ({ ...store }))(ScreenEquipoList);

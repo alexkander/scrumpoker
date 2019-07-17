@@ -9,7 +9,10 @@ class EquipoFormModal extends Component {
     super(props);
     const { visible, title, data } = props;
     this.state = {
-      visible, title, data, loading: false,
+      visible,
+      title,
+      data,
+      loading: false,
     };
   }
 

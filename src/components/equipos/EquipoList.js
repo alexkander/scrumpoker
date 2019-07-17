@@ -2,25 +2,25 @@ import React from 'react';
 import * as firebase from 'firebase';
 import ReactCSSTransitionGroup from 'react-addons-css-transition-group';
 import { Link } from 'react-router-dom';
+import { connect } from 'react-redux';
 import {
   Layout, List, Avatar, Tag, Modal, Button, Menu, Dropdown, Icon, message,
 } from 'antd';
 
 import AppFirebaseComponent from '../AppFirebaseComponent';
 import AppLoading from '../AppLoading';
-import { colors } from '../../utils/styles';
+import { colors, cls } from '../../utils/styles';
 import EquipoFormModal from './EquipoFormModal';
 
 import './EquipoList.scss';
 
-export default class EquipoList extends AppFirebaseComponent {
+class EquipoList extends AppFirebaseComponent {
   constructor(props) {
     super(props);
-    const { user } = props;
     this.listadoData = {};
     this.listadoIds = [];
     this.state = {
-      user, listado: [], loaded: false, eliminar: false, editar: false,
+      listado: [], loaded: false, eliminar: false, editar: false,
     };
     this.count = 0;
   }
@@ -29,15 +29,6 @@ export default class EquipoList extends AppFirebaseComponent {
     const { user } = this.props;
     const { listado } = this.state;
     this._loadFirebase(user, listado);
-  }
-
-  componentWillReceiveProps(nextProps) {
-    const userNew = nextProps.user;
-    const { user } = this.props;
-    const { listado } = this.state;
-    if (user.uid !== userNew.uid) {
-      this._loadFirebase(user, listado);
-    }
   }
 
   _loadFirebase(user, oldListado) {
@@ -99,7 +90,6 @@ export default class EquipoList extends AppFirebaseComponent {
   }
 
   async actualizarItem(values, item) {
-    console.log(values);
     try {
       await firebase.firestore().collection('equipos').doc(item.id)
         .set({ ...values }, { merge: true });
@@ -186,13 +176,15 @@ export default class EquipoList extends AppFirebaseComponent {
           <List.Item.Meta
             avatar={<Avatar size="large" icon="team" />}
             title={(
-              <div className="EquipoList--title" style={styles.item}>
+              <div style={styles.itemTitle}>
                 {`${item.data.nombre}`}
               </div>
             )}
             description={(
               <div style={styles.item}>
-                <div className="EquipoList--description">{`${this.constructor.integrantesTexto(item)}`}</div>
+                <div style={styles.itemDescription}>
+                  {`${this.constructor.integrantesTexto(item)}`}
+                </div>
                 <div>{this.constructor.renderUserRole(user, item)}</div>
               </div>
             )}
@@ -203,9 +195,8 @@ export default class EquipoList extends AppFirebaseComponent {
   }
 
   renderList() {
-    const {
-      user, listado, eliminar, editar,
-    } = this.state;
+    const { user } = this.props;
+    const { listado, eliminar, editar } = this.state;
     return (
       <Layout.Content
         key="List"
@@ -227,10 +218,10 @@ export default class EquipoList extends AppFirebaseComponent {
   }
 
   render() {
-    const { loaded } = this.state;
+    const { isLogged } = this.props;
     const items = [];
 
-    if (!loaded) {
+    if (!isLogged) {
       items.push(<AppLoading key="AppLoading" />);
     } else {
       items.push(this.renderList());
@@ -286,6 +277,16 @@ const styles = {
     color: colors.light,
     backgroundColor: colors.dark,
   },
+  itemTitle: {
+    ...cls.truncate,
+    color: colors.light,
+    backgroundColor: colors.dark,
+  },
+  itemDescription: {
+    ...cls.truncate,
+    fontSize: '80%',
+    lineHeight: 1.2,
+  },
   listContainer: {
     display: 'flex',
     flexDirection: 'column',
@@ -312,3 +313,5 @@ const styles = {
     lineHeight: 1.2,
   },
 };
+
+export default connect(store => ({ ...store }))(EquipoList);

@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import { connect } from 'react-redux';
 import * as firebase from 'firebase';
 import {
   Layout, Avatar, Button, message,
@@ -6,31 +7,29 @@ import {
 
 import { colors, cls } from '../../utils/styles';
 
-export default class ProfileNavbar extends Component {
+class ProfileNavbar extends Component {
   constructor(props) {
     super(props);
-    const { user } = props;
-    this.state = { user, loading: false };
-  }
-
-  componentWillReceiveProps(nextProps) {
-    const { user } = nextProps;
-    this.setState({ user });
+    this.state = { exiting: false };
   }
 
   async logout() {
-    this.setState({ loading: true });
+    this.setState({ exiting: true });
     try {
       await firebase.auth().signOut();
       message.success('Adiós!');
     } catch (error) {
       message.error(error.message);
     }
-    this.setState({ loading: false });
+    this.setState({ exiting: false });
   }
 
   render() {
-    const { user, loading } = this.state;
+    const { exiting } = this.state;
+    const { user, isLogged } = this.props;
+    if (!isLogged) {
+      return null;
+    }
     return (
       <Layout.Header style={styles.header}>
         <div>
@@ -45,8 +44,8 @@ export default class ProfileNavbar extends Component {
             ghost
             shape="circle"
             icon="poweroff"
-            loading={loading}
-            onClick={e => this.logout()}
+            loading={exiting}
+            onClick={() => this.logout()}
           />
         </div>
       </Layout.Header>
@@ -80,3 +79,5 @@ const styles = {
     ...cls.small,
   },
 };
+
+export default connect(store => ({ ...store }))(ProfileNavbar);

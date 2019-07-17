@@ -1,19 +1,18 @@
 import React, { Component } from 'react';
 import * as firebase from 'firebase';
 import { Layout, Button, message } from 'antd';
-import { connect } from 'react-redux';
 
 import { colors } from '../utils/styles';
 import Fa from '../components/Fa';
 
-class ScreenLanding extends Component {
+export default class ScreenLanding extends Component {
   constructor() {
     super();
-    this.state = { loading: false };
+    this.state = { isLogging: false };
   }
 
   async googleLoginIn() {
-    this.setState({ loading: true });
+    this.setState({ isLogging: true });
     try {
       const result = await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
       console.log('result', result);
@@ -21,11 +20,11 @@ class ScreenLanding extends Component {
     } catch (error) {
       message.error(error.message);
     }
-    this.setState({ loading: false });
+    this.setState({ isLogging: false });
   }
 
   render() {
-    const { loading } = this.state;
+    const { isLogging } = this.state;
     return (
       <Layout.Content style={styles.content}>
         <Fa icon="fas:users" style={styles.icon} />
@@ -34,7 +33,7 @@ class ScreenLanding extends Component {
           size="large"
           type="default"
           icon="google"
-          loading={loading}
+          loading={isLogging}
           onClick={() => this.googleLoginIn()}
         >
           Iniciar sesión con Google
@@ -62,6 +61,3 @@ const styles = {
     paddingBottom: '1.5rem',
   },
 };
-
-
-export default ScreenLanding;

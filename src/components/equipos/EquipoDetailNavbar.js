@@ -32,14 +32,14 @@ export default class EquipoDetailNavbar extends Component {
           />
         </div>
         <div style={styles.title}>
-          {`${equipo && equipo.nombre}`}
+          {`${(equipo && equipo.nombre) || ''}`}
         </div>
         <div>
           <Button
             ghost
             shape="circle"
             icon="edit"
-            onClick={e => this.logout()}
+            onClick={(e) => {}}
           />
         </div>
       </Layout.Header>

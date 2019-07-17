@@ -1,14 +1,15 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import * as firebase from 'firebase';
 import {
   Layout, Row, Col, Avatar,
 } from 'antd';
-import { cls } from '../../utils/styles';
 
+import { cls } from '../../utils/styles';
 import AppFirebaseComponent from '../AppFirebaseComponent';
 import AppLoading from '../AppLoading';
 
-export default class EquipoDetail extends AppFirebaseComponent {
+class EquipoDetail extends AppFirebaseComponent {
   constructor(props) {
     super(props);
     this.state = { loaded: false, equipo: {}, miembros: [] };
@@ -150,3 +151,5 @@ const styles = {
     paddingBottom: '100%',
   },
 };
+
+export default connect(store => ({ ...store }))(EquipoDetail);

@@ -1,21 +1,15 @@
+@import '../../vars';
+
 .EquipoList{
   .ant-list-item-meta,
-  .ant-list-item-meta-content,
-  .EquipoList--title,
-  .EquipoList--description{
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .ant-list-item-meta-content{
+    @extend %app-truncate;
   }
   .ant-list-item{
     align-items: start;
   }
   .ant-list-item-meta-title{
     margin: 0;
-  }
-  .EquipoList--description{
-    font-size: 80%;
-    line-height: 1.2;
   }
   .ant-list-item-content{
     flex-grow: unset;
