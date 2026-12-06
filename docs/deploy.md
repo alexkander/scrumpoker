@@ -8,14 +8,14 @@
 3. `npm run build` → `dist/`
 4. Publishes `dist/` with `actions/deploy-pages`.
 
-URL: `https://alexkander.github.io/lab-scrumcards/`
+URL: `https://alexkander.github.io/scrumpoker/`
 
 ## One-time setup
 
 - *Settings → Pages → Build and deployment → Source*: **GitHub Actions**.
 - On a free plan, Pages requires the repository to be public.
 
-`vite.config.js` uses `base: './'`, so the build works under `/lab-scrumcards/` without
+`vite.config.js` uses `base: './'`, so the build works under `/scrumpoker/` without
 configuring the repository name. If a router is added, use hash routes (`#/...`) or a
 `404.html`, because Pages does not rewrite paths to `index.html`.
 

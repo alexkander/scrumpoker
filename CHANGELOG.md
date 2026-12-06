@@ -17,6 +17,9 @@ Project rules: [docs/versioning.md](docs/versioning.md).
   repository and of agent communication ([docs/language.md](docs/language.md)).
 
 ### Changed
+- The app is renamed from Scrum Cards to Scrum Poker (page title, heading, favicon and package
+  name). The GitHub repository moves from `lab-scrumcards` to `scrumpoker`, and the GitHub Pages
+  URL with it. The frozen `old/` UI keeps the original name.
 - The repository is now in English: documentation, CHANGELOG, `old/README.md`, script messages
   and the page language. The `old/` source keeps its Spanish code and Firestore names.
 - Comments removed from code and configuration files to follow the comment rule.
@@ -74,9 +77,9 @@ Project rules: [docs/versioning.md](docs/versioning.md).
   teams, members, planning-poker voting rounds and results (average, ∞, "don't know", who did not
   vote).
 
-[Unreleased]: https://github.com/alexkander/lab-scrumcards/compare/v0.4.0...HEAD
-[0.4.0]: https://github.com/alexkander/lab-scrumcards/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/alexkander/lab-scrumcards/compare/v0.2.1...v0.3.0
-[0.2.1]: https://github.com/alexkander/lab-scrumcards/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/alexkander/lab-scrumcards/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/alexkander/lab-scrumcards/releases/tag/v0.1.0
+[Unreleased]: https://github.com/alexkander/scrumpoker/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/alexkander/scrumpoker/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/alexkander/scrumpoker/compare/v0.2.1...v0.3.0
+[0.2.1]: https://github.com/alexkander/scrumpoker/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/alexkander/scrumpoker/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/alexkander/scrumpoker/releases/tag/v0.1.0

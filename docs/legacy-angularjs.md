@@ -3,7 +3,8 @@
 Original, complete implementation (2018): login, teams, members, voting rounds and results.
 AngularJS 1.5, gulp 3, webpack 1 (through gulp-webpack), Cordova. It is **frozen**: only fixes
 that keep it running. It is not deployed to GitHub Pages. Its code, identifiers and UI are in
-Spanish and stay that way (see [language.md](language.md)).
+Spanish and stay that way (see [language.md](language.md)). Its UI still shows the app's
+original name, Scrum Cards.
 
 It uses Firebase (project `scrum-cards-ebd50`, configured in `old/src/modules/app/app.js`) with
 the data model in [firestore-data-model.md](firestore-data-model.md). The Firestore security rules

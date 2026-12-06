@@ -1,4 +1,4 @@
-# Scrum Cards — AngularJS version
+# Scrum Poker — AngularJS version
 
 Requirements: Node.js 10, Cordova (only for Android/iOS). Full documentation, including how to
 run it with Docker: [docs/legacy-angularjs.md](../docs/legacy-angularjs.md).

@@ -5,7 +5,7 @@ Guidance for Claude Code (claude.ai/code) in this repository. It is a summary: d
 
 ## What this is
 
-Scrum Cards: a planning-poker app for teams.
+Scrum Poker: a planning-poker app for teams.
 
 | | Location | Status | Docs |
 |---|---|---|---|

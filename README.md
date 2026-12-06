@@ -1,9 +1,9 @@
-# Scrum Cards
+# Scrum Poker
 
 A planning-poker app for teams.
 
 - **Current app** (repo root): a Vite + React skeleton, published at
-  <https://alexkander.github.io/lab-scrumcards/>.
+  <https://alexkander.github.io/scrumpoker/>.
 - **Original version** (`old/`): AngularJS + Firebase, complete but frozen.
 
 ## Quick start

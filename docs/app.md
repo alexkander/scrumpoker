@@ -1,6 +1,6 @@
 # React app (repo root)
 
-Minimal skeleton of the new version of Scrum Cards (since `v0.4.0`). It has no features yet: it
+Minimal skeleton of the new version of Scrum Poker (since `v0.4.0`). It has no features yet: it
 shows the name and the version.
 
 ## Stack
