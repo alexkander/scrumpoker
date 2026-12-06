@@ -9,7 +9,6 @@ plugins/
 www/
 
 node_modules/
-.tmp/bower_components/
 coverage/
 .sass-cache/
 .idea/

@@ -5,7 +5,6 @@ const del                   = require('del');
 const glob                  = require('glob');
 const runSequence           = require('run-sequence');
 const browserSync           = require('browser-sync').create();
-const wiredep               = require('wiredep').stream;
 const gulp                  = require('gulp');
 const gsass                 = require('gulp-sass');
 const grev                  = require('gulp-rev');
@@ -99,7 +98,7 @@ function errorHandler(title) {
       $env: env
     }))
     .pipe(gsass({
-      includePaths: ['.tmp/bower_components', 'node_modules', 'src/']
+      includePaths: ['node_modules', 'src/']
     })).on('error', errorHandler('Compass'))
     .pipe(gautoprefixer()).on('error', errorHandler('Autoprefixer'))
     .pipe(gsourcemaps.write())
@@ -152,8 +151,8 @@ function errorHandler(title) {
   });
 
 // ---------------------------------------------------------------------------
-// Wiredep
-  function compileWiredep(files) {
+// Inject
+  function compileInject(files) {
 
     return gulp.src(['src/index.html'])
     .pipe(gulp.dest('.tmp'))
@@ -168,17 +167,14 @@ function errorHandler(title) {
       ignorePath: ['src', '.tmp'],
       addRootSlash: false
     }))
-    .pipe(wiredep({
-      directory: '.tmp/bower_components'
-    }))
     .pipe(gulp.dest('.tmp'))
     .pipe(browserSync.stream());
 
   };
 
-  gulp.task('wiredep', function () {
+  gulp.task('inject', function () {
 
-    return compileWiredep([
+    return compileInject([
       '.tmp/modules/**/*.js',
       '.tmp/modules/**/*.css',
       '!.tmp/modules/app/vendor.css',
@@ -187,8 +183,8 @@ function errorHandler(title) {
 
   });
 
-  gulp.task('dist:wiredep', function () {
-    return compileWiredep([
+  gulp.task('dist:inject', function () {
+    return compileInject([
       '.tmp/js/**/*.js',
       '.tmp/css/**/*.css',
     ])
@@ -199,9 +195,8 @@ function errorHandler(title) {
   gulp.task('watch', function () {
     
     gulp.watch([
-      'bower.json',
       'src/index.html',
-    ],  ['wiredep']);
+    ],  ['inject']);
     
     gulp.watch([
       'src/**/*.html',
@@ -244,8 +239,6 @@ function errorHandler(title) {
   gulp.task('clean:tmp', function () {
     return del([
       '.tmp/**/*',
-      '!.tmp/bower_components',
-      '!.tmp/bower_components/**/*',
     ], {
       force: true
     });
@@ -268,6 +261,7 @@ function errorHandler(title) {
         baseDir: '.tmp',
         routes: {
           '/assets': 'src/assets/',
+          '/node_modules': 'node_modules',
           '/assets/fonts/fontawesome': 'node_modules/@fortawesome/fontawesome-free-webfonts/webfonts'
         }
       },
@@ -280,7 +274,7 @@ function errorHandler(title) {
       ['partials'],
       ['styles'],
       ['scripts'],
-      ['wiredep'],
+      ['inject'],
       cb
     );
   });
@@ -309,7 +303,7 @@ function errorHandler(title) {
     var cssFilter = gfilter('**/*.css', { restore: true });
 
     var stream = gulp.src('.tmp/index.html')
-      .pipe(guseref())
+      .pipe(guseref({ searchPath: ['.tmp', '.'] }))
       .pipe(jsFilter)// .pipe(gsourcemaps.init())
         // .pipe(guglify({ preserveComments: $.uglifySaveLicense })).on('error', errorHandler('Uglify'))
       .pipe(grev())// .pipe(gsourcemaps.write('maps'))
@@ -395,7 +389,7 @@ function errorHandler(title) {
       ['partials'],
       ['dist:styles', 'dist:styles:vendor'],
       ['dist:scripts'],
-      ['dist:wiredep'],
+      ['dist:inject'],
       ['dist:useref'],
       ['cordova'],
       cb

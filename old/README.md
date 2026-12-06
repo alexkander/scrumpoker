@@ -1,11 +1,10 @@
 # Requerimientos
 
-Bower, Gulpjs, NodeJS, Cordova.
+NodeJS 10, Cordova (solo para Android/iOS).
 
 # Instalación
 
 ```
-$ bower install
 $ npm install
 ```
 

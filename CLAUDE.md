@@ -9,7 +9,7 @@ Scrum Cards: a planning-poker app for teams ("equipos"), backed by Firebase (Goo
 | | Location | Stack | Status |
 |---|---|---|---|
 | React version | repo root (`src/`, `public/`) | Create React App 2.1.1, React 16, Redux, antd 3, Firebase JS SDK 5 | Unfinished: only login, team list, create/edit/delete team, view members |
-| AngularJS version | `old/` | AngularJS 1.5, gulp 3, bower, webpack 1 (via gulp-webpack), Cordova | Complete: also has voting, results, add/remove members |
+| AngularJS version | `old/` | AngularJS 1.5, gulp 3, webpack 1 (via gulp-webpack), Cordova | Complete: also has voting, results, add/remove members |
 
 Both point to the same Firebase project (`scrum-cards-ebd50`); config lives in `src/utils/firebaseConfig.js` and `old/src/modules/app/app.js` — change both together. UI text, identifiers (`equipo`, `votacion`, `integrante`) and commit messages are in Spanish.
 
@@ -28,14 +28,14 @@ docker run -d -p 3000:3000 -e BROWSER=none -e CI=true -e SKIP_PREFLIGHT_CHECK=tr
 - `package.json` pins `node-sass ^7.0.0` (a Dependabot bump), but `react-scripts 2.1.1` requires `node-sass ^4` — the build fails with "Node Sass version 7.0.0 is incompatible with ^4.0.0" unless 4.x is installed as above.
 - Lint: ESLint airbnb config in `.eslintrc.js` (runs through CRA during `npm start`/`npm run build`).
 
-**AngularJS (`old/`)** — Node 10, run as a non-root user so npm lifecycle scripts run:
+**AngularJS (`old/`)** — Node 10:
 ```sh
 cd old
 docker run --rm --user 1000:1000 -e HOME=/tmp -v "$PWD":/app -w /app node:10 sh -c "npm install && npm run prepare-dev"
-docker run -d -p 3001:3000 --user 1000:1000 -e HOME=/tmp -v "$PWD":/app -w /app node:10 npx gulp server
+docker run -d -p 3001:3000 --user 1000:1000 -e HOME=/tmp -v "$PWD":/app -w /app node:10 npm start
 ```
-- `npm install` runs `bower install` via `postinstall`; bower packages go to `.tmp/bower_components` (see `.bowerrc`). This depends on `registry.bower.io`, which has been observed to be down.
-- gulp tasks (see `old/README.md`): `gulp prepare` (clean build into `.tmp/`), `gulp server` (watch + BrowserSync serving `.tmp/` on container port 3000), `gulp dist` (production build into `dist/`), `gulp server:dist`.
+- npm scripts wrap the gulp tasks (see also `old/README.md`): `npm run prepare-dev` = `gulp prepare` (clean build into `.tmp/`), `npm start` = `gulp server` (watch + BrowserSync serving `.tmp/` on container port 3000), `npm run build` = `gulp dist` (production build into `dist/`), `gulp server:dist`.
+- Browser libraries (angular, firebase, firebaseui, bootstrap, jquery…) are npm dependencies, previously bower — there is no bower anymore. They are referenced by hand from `old/src/index.html` as `node_modules/...` paths, in load order: adding a library means adding its `<script>`/`<link>` there. The dev server maps `/node_modules`; `gulp dist` bundles them into `dist/js/vendor-*.js` / `dist/css/vendor-*.css` via useref (`searchPath: ['.tmp', '.']`). Sass resolves `@import "bootstrap/..."` from `node_modules`.
 - Cordova (`gulp dist` → `www/`, `cordova run android`) is the original mobile target; not needed for the web version.
 
 ## Architecture
@@ -52,7 +52,7 @@ All screens subscribe with `onSnapshot` and must unsubscribe on teardown (`$scop
 - `screens/` are route-level containers; `components/` hold the Firestore-subscribed views. Styling is inline style objects built from `src/utils/styles.js` (`colors`, `cls`) plus antd components; global SCSS in `src/*.scss`.
 
 ### AngularJS version (`old/src/`)
-- Each feature is a module under `modules/<name>/` with `<name>.js` (ui-router state + controller), `.html` template and `.scss`. gulp compiles each module's JS with webpack/Babel into `.tmp/modules/`, compiles templates into `partials.js` (angular-templatecache), and injects everything into `index.html` (gulp-inject + wiredep for bower packages).
+- Each feature is a module under `modules/<name>/` with `<name>.js` (ui-router state + controller), `.html` template and `.scss`. gulp compiles each module's JS with webpack/Babel into `.tmp/modules/`, compiles templates into `partials.js` (angular-templatecache), and injects the module files into `index.html` (gulp-inject, task `inject`).
 - `modules/app/app.js`: root `AppCtrl` (auth state, `loginGoogle` via `signInWithPopup`, sign-out, user upsert). Child controllers reach it through `$scope.$parent.AppCtrl.currentUserPromise`.
 - `modules/firebase/firebase.js`: Angular services wrapping the global `firebase` and `firestore`, plus a FirebaseUI widget directive that is no longer used on the landing page.
 - `modules/equipo-item/` contains all the voting logic and member management.
