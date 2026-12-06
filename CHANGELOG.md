@@ -9,6 +9,8 @@ Project rules: [docs/versioning.md](docs/versioning.md).
 ## [Unreleased]
 
 ### Added
+- Deployment to the home lab S3 bucket (Garage) at <https://alexkander.dev/scrumpoker/>, with
+  `scripts/deploy-s3.sh`, and a `404.html` page, mirroring eclipse-weather.
 - MIT license (`LICENSE`, `license` field in `package.json`).
 - Copy of the Firestore security rules in `old/firestore.rules`, documented in
   [docs/security.md](docs/security.md#firestore-rules).
@@ -17,6 +19,8 @@ Project rules: [docs/versioning.md](docs/versioning.md).
   repository and of agent communication ([docs/language.md](docs/language.md)).
 
 ### Changed
+- GitHub Pages workflow renamed to `pages.yml` and aligned with eclipse-weather (Node 24,
+  current action versions, deployments not cancelled).
 - The app is renamed from Scrum Cards to Scrum Poker (page title, heading, favicon and package
   name). The GitHub repository moves from `lab-scrumcards` to `scrumpoker`, and the GitHub Pages
   URL with it. The frozen `old/` UI keeps the original name.

@@ -9,7 +9,7 @@ Scrum Poker: a planning-poker app for teams.
 
 | | Location | Status | Docs |
 |---|---|---|---|
-| React app | repo root | Minimal skeleton (Vite + React 19), deployed to GitHub Pages | [docs/app.md](docs/app.md), [docs/deploy.md](docs/deploy.md) |
+| React app | repo root | Minimal skeleton (Vite + React 19), deployed to GitHub Pages and the home lab S3 | [docs/app.md](docs/app.md), [docs/deploy.md](docs/deploy.md) |
 | AngularJS version | `old/` | Complete (Firebase), frozen | [docs/legacy-angularjs.md](docs/legacy-angularjs.md) |
 
 ## Commands (repo root)

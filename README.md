@@ -3,7 +3,7 @@
 A planning-poker app for teams.
 
 - **Current app** (repo root): a Vite + React skeleton, published at
-  <https://alexkander.github.io/scrumpoker/>.
+  <https://alexkander.github.io/scrumpoker/> and <https://alexkander.dev/scrumpoker/>.
 - **Original version** (`old/`): AngularJS + Firebase, complete but frozen.
 
 ## Quick start

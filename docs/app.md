@@ -15,11 +15,11 @@ shows the name and the version.
 ```
 index.html          Vite entry point
 vite.config.js      relative base (GitHub Pages) and __APP_VERSION__ injection
-public/             static files copied as is (favicon)
+public/             static files copied as is (favicon, 404 page)
 src/main.jsx        mounts <App /> into #root
 src/App.jsx         root component
 src/index.css       global styles
-scripts/            dependency-free maintenance scripts (e.g. check-changelog.js)
+scripts/            maintenance and deployment scripts
 ```
 
 `__APP_VERSION__` is the `version` from `package.json`, injected at build time by `vite.config.js`.
