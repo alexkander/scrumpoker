@@ -66,13 +66,13 @@ angular.module('app', ['ui.router', 'ngAnimate',
     this.currentUserPromise = new $q((resolve, reject) => {
       this.currentUser = firebase.auth().currentUser;
       firebase.auth()
-        .onAuthStateChanged((user) => {
+        .onAuthStateChanged((user) => $timeout(() => {
           console.log('onAuthStateChanged', user);
           this.currentUser = user || false;
           this.currentUserPromise = $q.resolve(user);
           resolve && resolve(this.currentUser);
           resolve = null;
-        });
+        }));
     });
 
     this.currentUserPromise
@@ -89,6 +89,11 @@ angular.module('app', ['ui.router', 'ngAnimate',
     .then(function() {
       $state.go('app.landing');
     });
+
+    this.loginGoogle = () => firebase.auth()
+    .signInWithPopup(new firebase.auth.GoogleAuthProvider())
+    .then((authResult) => $timeout(() => this.onAuthed(authResult)))
+    .catch((err) => console.error('loginGoogle', err));
 
     this.onAuthed = ($authResult) => {
       console.log('onAuthed', $authResult);

@@ -27,15 +27,6 @@
       <!-- endinject -->
     <!-- endbuild -->
 
-    <!-- Fix error ng-click exec twice -->
-    <script>
-      window.addEventListener('click', function(event) {
-        if (Object.prototype.toString.call(event) == '[object PointerEvent]') {
-          event.stopPropagation();
-        }
-      }, true);
-    </script>
-
     <!-- build:js js/vendor.js -->
       <script src="bower_components/jquery/dist/jquery.slim.js"></script>
       <script src="bower_components/popper.js/dist/umd/popper.js"></script>
