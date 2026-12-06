@@ -6,6 +6,7 @@
 | Documento | Contenido |
 |---|---|
 | [app.md](app.md) | App React actual (raíz): stack, estructura, comandos |
+| [ui.md](ui.md) | Diseño de la interfaz: mobile first y proporciones en web |
 | [versioning.md](versioning.md) | Semver, CHANGELOG y cómo publicar una versión |
 | [deploy.md](deploy.md) | Despliegue en GitHub Pages |
 | [security.md](security.md) | Secretos, configuración de Firebase y auditoría del historial |

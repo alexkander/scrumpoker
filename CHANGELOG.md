@@ -8,6 +8,9 @@ Reglas del proyecto: [docs/versioning.md](docs/versioning.md).
 
 ## [Unreleased]
 
+### Added
+- Guía de diseño mobile first con proporciones para la versión web ([docs/ui.md](docs/ui.md)).
+
 ## [0.4.0] - 2026-12-06
 
 ### Added

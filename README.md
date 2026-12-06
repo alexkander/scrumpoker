@@ -19,6 +19,6 @@ npm run build   # dist/
 ## Documentación
 
 - [Índice de documentación](docs/README.md)
-- [App React](docs/app.md) · [Despliegue](docs/deploy.md) · [Versionado](docs/versioning.md) ·
+- [App React](docs/app.md) · [Diseño mobile first](docs/ui.md) · [Despliegue](docs/deploy.md) · [Versionado](docs/versioning.md) ·
   [Seguridad](docs/security.md) · [Versión AngularJS](docs/legacy-angularjs.md)
 - [CHANGELOG](CHANGELOG.md)

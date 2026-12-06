@@ -26,6 +26,9 @@ Scrum Cards: app de planning poker para equipos. La UI, los identificadores (`eq
 - **Versionado semántico y CHANGELOG** ([docs/versioning.md](docs/versioning.md)): todo cambio
   relevante se anota en `## [Unreleased]` de `CHANGELOG.md` en el mismo commit. La versión vive en
   `package.json`; cada versión publicada lleva un tag anotado `vX.Y.Z`.
+- **Mobile first** ([docs/ui.md](docs/ui.md)): estilos base para móvil y `min-width` para
+  pantallas mayores; en web, cuidar las proporciones (ancho de contenido acotado, cartas con
+  `aspect-ratio`, más columnas en vez de elementos más grandes).
 - **Dependencias mínimas**: no agregar dependencias sin una razón explícita.
 - **Sin secretos en el repo** (es público): ver [docs/security.md](docs/security.md). La config
   web de Firebase no es secreta.
