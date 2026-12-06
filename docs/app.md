@@ -1,37 +1,37 @@
-# App React (raíz)
+# React app (repo root)
 
-Esqueleto mínimo de la nueva versión de Scrum Cards (desde `v0.4.0`). Todavía no
-tiene funcionalidad: muestra el nombre y la versión.
+Minimal skeleton of the new version of Scrum Cards (since `v0.4.0`). It has no features yet: it
+shows the name and the version.
 
 ## Stack
 
 - [Vite](https://vite.dev/) + [React](https://react.dev/) 19.
-- Dependencias: solo `react` y `react-dom`; de desarrollo, `vite` y `@vitejs/plugin-react`.
-  Agregar una dependencia nueva es una decisión explícita: justificarla en el commit y en el CHANGELOG.
-- Node `>=20.19` (requisito de Vite).
+- Dependencies: only `react` and `react-dom`; dev dependencies: `vite` and `@vitejs/plugin-react`.
+  Adding a dependency is an explicit decision: justify it in the commit and in the CHANGELOG.
+- Node `>=20.19` (required by Vite).
 
-## Estructura
+## Layout
 
 ```
-index.html          punto de entrada de Vite
-vite.config.js      base relativa (GitHub Pages) e inyección de __APP_VERSION__
-public/             archivos estáticos copiados tal cual (favicon)
-src/main.jsx        monta <App /> en #root
-src/App.jsx         componente raíz
-src/index.css       estilos globales
-scripts/            scripts de mantenimiento sin dependencias (p. ej. check-changelog.js)
+index.html          Vite entry point
+vite.config.js      relative base (GitHub Pages) and __APP_VERSION__ injection
+public/             static files copied as is (favicon)
+src/main.jsx        mounts <App /> into #root
+src/App.jsx         root component
+src/index.css       global styles
+scripts/            dependency-free maintenance scripts (e.g. check-changelog.js)
 ```
 
-`__APP_VERSION__` es la `version` de `package.json`, inyectada en build por `vite.config.js`.
+`__APP_VERSION__` is the `version` from `package.json`, injected at build time by `vite.config.js`.
 
-## Comandos
+## Commands
 
 ```sh
 npm install
-npm run dev              # servidor de desarrollo en http://localhost:5173
-npm run build            # build de producción en dist/
-npm run preview          # sirve dist/ localmente
-npm run check:changelog  # verifica que CHANGELOG.md tenga la versión actual
+npm run dev              # dev server at http://localhost:5173
+npm run build            # production build in dist/
+npm run preview          # serves dist/ locally
+npm run check:changelog  # checks that CHANGELOG.md has the current version
 ```
 
-No hay tests ni linter configurados todavía.
+There are no tests or linter yet.

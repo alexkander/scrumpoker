@@ -1,11 +1,11 @@
-# Reglas de documentación
+# Documentation rules
 
-- La documentación es **modular**: cada tema en su propio archivo en `docs/`, listado en
+- Documentation is **modular**: each topic in its own file in `docs/`, listed in
   [`docs/README.md`](README.md).
-- `README.md` (para personas) y `CLAUDE.md` (para agentes) en la raíz son cortos: contienen
-  solo lo imprescindible y enlazan a `docs/`. No duplicar contenido; si un tema crece, se mueve a
-  un archivo de `docs/` y se reemplaza por un enlace.
-- Un tema nuevo implica crear `docs/<tema>.md`, agregarlo al índice y enlazarlo desde
-  `README.md` y/o `CLAUDE.md` si corresponde.
-- Mantener la documentación al día en el mismo commit que el cambio de código que la afecta.
-- Idioma: español (como la UI y los commits).
+- The root `README.md` (for people) and `CLAUDE.md` (for agents) are short: they contain only the
+  essentials and link to `docs/`. Do not duplicate content; when a topic grows, move it to a file
+  in `docs/` and replace it with a link.
+- A new topic means creating `docs/<topic>.md`, adding it to the index and linking it from
+  `README.md` and/or `CLAUDE.md` when relevant.
+- Keep documentation up to date in the same commit as the code change that affects it.
+- Language: English (see [language.md](language.md)).

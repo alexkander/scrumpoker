@@ -1,14 +1,14 @@
 # Scrum Cards
 
-App de planning poker para equipos.
+A planning-poker app for teams.
 
-- **App actual** (raíz): esqueleto en Vite + React, publicada en
+- **Current app** (repo root): a Vite + React skeleton, published at
   <https://alexkander.github.io/lab-scrumcards/>.
-- **Versión original** (`old/`): AngularJS + Firebase, completa pero congelada.
+- **Original version** (`old/`): AngularJS + Firebase, complete but frozen.
 
-## Uso rápido
+## Quick start
 
-Requiere Node `>=20.19`.
+Requires Node `>=20.19`.
 
 ```sh
 npm install
@@ -16,9 +16,15 @@ npm run dev     # http://localhost:5173
 npm run build   # dist/
 ```
 
-## Documentación
+## Documentation
 
-- [Índice de documentación](docs/README.md)
-- [App React](docs/app.md) · [Diseño mobile first](docs/ui.md) · [Despliegue](docs/deploy.md) · [Versionado](docs/versioning.md) ·
-  [Seguridad](docs/security.md) · [Versión AngularJS](docs/legacy-angularjs.md)
+- [Documentation index](docs/README.md)
+- [React app](docs/app.md) · [Mobile-first design](docs/ui.md) · [Deployment](docs/deploy.md) ·
+  [Versioning](docs/versioning.md) · [Security](docs/security.md) ·
+  [AngularJS version](docs/legacy-angularjs.md)
 - [CHANGELOG](CHANGELOG.md)
+
+## License
+
+[MIT](LICENSE) © 2018-2026 Alexander Rondón. It covers the whole repository, including the
+AngularJS version in `old/`.

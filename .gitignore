@@ -1,14 +1,7 @@
-# dependencias
 /node_modules
-
-# build
 /dist
-
-# entorno local (nunca commitear secretos)
 .env
 .env.*
 !.env.example
-
-# misc
 .DS_Store
 *.log

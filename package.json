@@ -2,6 +2,7 @@
   "name": "scrumcards",
   "version": "0.4.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

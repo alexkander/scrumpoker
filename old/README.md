@@ -1,35 +1,37 @@
-# Requerimientos
+# Scrum Cards — AngularJS version
 
-NodeJS 10, Cordova (solo para Android/iOS).
+Requirements: Node.js 10, Cordova (only for Android/iOS). Full documentation, including how to
+run it with Docker: [docs/legacy-angularjs.md](../docs/legacy-angularjs.md).
 
-# Instalación
+## Install
 
 ```
 $ npm install
 ```
 
-# Lenvantar servidor de esarrollo
+## Start the development server
 
 ```
-$ gulp prepare  # Iniciar todo desde cero
-$ gulp server   # No realiza la limpieza
+$ gulp prepare  # Start everything from scratch
+$ gulp server   # Does not clean
 ```
 
-# Compilar proyecto
+## Build
 
 ```
 $ gulp dist
 ```
 
-El resultado queda en la carpeta `dist/`
+The output goes to `dist/`.
 
-# Lenvantar servidor de prueba de version compilada
+## Serve the built version
 
 ```
-$ gulp server:dist   # No realiza la limpieza
+$ gulp server:dist   # Does not clean
 ```
 
-# Correr para Android/iOS
+## Run on Android/iOS
+
 ```
 $ gulp dist
 $ cordova platform add android

@@ -5,7 +5,6 @@ import react from '@vitejs/plugin-react';
 const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url)));
 
 export default defineConfig({
-  // base relativa: funciona igual en GitHub Pages (/<repo>/) que en la raiz de un dominio.
   base: './',
   plugins: [react()],
   define: {

@@ -1,32 +1,31 @@
-# Diseño de la interfaz: mobile first
+# UI design: mobile first
 
-La app se usa sobre todo desde el teléfono durante la reunión, pero también desde el
-navegador de escritorio (p. ej. quien comparte pantalla). Se diseña **mobile first** y la versión
-web debe verse proporcionada, no como un móvil estirado ni como una columna perdida en la pantalla.
+The app is used mostly from phones during the meeting, but also from desktop browsers (e.g. by
+whoever is sharing their screen). It is designed **mobile first**, and the web version must look
+well proportioned: neither a stretched phone layout nor a narrow column lost in the screen.
 
 ## Mobile first
 
-- Los estilos base son los del móvil (ancho de referencia: 360 px). Las pantallas más grandes se
-  agregan con `@media (min-width: ...)`, nunca al revés (`max-width`).
-- Un solo eje de lectura vertical en móvil; nada de scroll horizontal.
-- Objetivos táctiles de al menos 44 × 44 px; las acciones principales al alcance del pulgar
-  (parte inferior de la pantalla).
-- Tipografía y espaciados en `rem`; `clamp()` para tamaños que deban escalar con el viewport.
-- Respetar las áreas seguras (`env(safe-area-inset-*)`) y usar `dvh` en lugar de `vh` para
-  alturas de pantalla completa.
+- Base styles are the phone styles (reference width: 360 px). Larger screens are added with
+  `@media (min-width: ...)`, never the other way around (`max-width`).
+- A single vertical reading axis on phones; no horizontal scrolling.
+- Touch targets of at least 44 × 44 px; main actions within thumb reach (bottom of the screen).
+- Typography and spacing in `rem`; `clamp()` for sizes that should scale with the viewport.
+- Respect safe areas (`env(safe-area-inset-*)`) and use `dvh` instead of `vh` for full-screen
+  heights.
 
-## Proporciones en la versión web
+## Proportions on the web
 
-- Puntos de quiebre orientativos: `600px` (tablet) y `1024px` (escritorio).
-- Limitar el ancho del contenido (`max-width` centrado) para que líneas de texto, formularios y
-  listas no se estiren de lado a lado. Usar el espacio extra para mostrar más a la vez
-  (p. ej. cartas y resultados lado a lado), no para agrandar elementos.
-- Las cartas conservan su proporción (`aspect-ratio`) y crecen con moderación: en escritorio la
-  grilla gana columnas, no cartas gigantes.
-- Interacciones de puntero además de táctiles: estados `:hover` y `:focus-visible`, navegación
-  con teclado.
+- Reference breakpoints: `600px` (tablet) and `1024px` (desktop).
+- Cap the content width (centered `max-width`) so text lines, forms and lists do not stretch edge
+  to edge. Use the extra space to show more at once (e.g. cards and results side by side), not to
+  make elements bigger.
+- Cards keep their proportions (`aspect-ratio`) and grow moderately: on desktop the grid gains
+  columns, not giant cards.
+- Pointer interactions as well as touch: `:hover` and `:focus-visible` states, keyboard
+  navigation.
 
-## Verificación
+## Verification
 
-Revisar cada pantalla al menos en: 360 × 640, 390 × 844 (móvil), 768 × 1024 (tablet),
-1280 × 800 y 1920 × 1080 (escritorio).
+Check every screen at least at: 360 × 640, 390 × 844 (phone), 768 × 1024 (tablet), 1280 × 800
+and 1920 × 1080 (desktop).

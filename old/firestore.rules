@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function roleIn(teamId) {
+      return get(/databases/$(database)/documents/equipos/$(teamId)).data._roles.get(request.auth.uid, '');
+    }
+
+    match /usuarios/{uid} {
+      allow get: if signedIn();
+      allow list: if signedIn() && request.query.limit <= 5;
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /equipos/{id} {
+      allow read: if signedIn() && resource.data._roles[request.auth.uid] > '';
+      allow create: if signedIn()
+        && request.resource.data._roles.keys().hasOnly([request.auth.uid])
+        && request.resource.data._roles[request.auth.uid] == 'owner';
+      allow update, delete: if signedIn() && resource.data._roles[request.auth.uid] == 'owner';
+    }
+
+    match /votos/{id} {
+      allow read: if signedIn() && roleIn(resource.data.equipoId) != '';
+      allow create: if signedIn() && roleIn(request.resource.data.equipoId) == 'owner';
+      allow delete: if signedIn() && roleIn(resource.data.equipoId) == 'owner';
+      allow update: if signedIn()
+        && request.resource.data.equipoId == resource.data.equipoId
+        && (
+          roleIn(resource.data.equipoId) == 'owner'
+          || (
+            roleIn(resource.data.equipoId) != ''
+            && resource.data.get('cerrada', false) != true
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['votos'])
+            && request.resource.data.votos.diff(resource.data.votos).affectedKeys().hasOnly([request.auth.uid])
+          )
+        );
+    }
+  }
+}

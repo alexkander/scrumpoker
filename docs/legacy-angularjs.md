@@ -1,13 +1,16 @@
-# Versión AngularJS (`old/`)
+# AngularJS version (`old/`)
 
-Implementación original y completa (2018): login, equipos, integrantes, votaciones y resultados.
-AngularJS 1.5, gulp 3, webpack 1 (vía gulp-webpack), Cordova. Está **congelada**: solo se
-corrigen problemas que impidan ejecutarla. No se despliega en GitHub Pages.
+Original, complete implementation (2018): login, teams, members, voting rounds and results.
+AngularJS 1.5, gulp 3, webpack 1 (through gulp-webpack), Cordova. It is **frozen**: only fixes
+that keep it running. It is not deployed to GitHub Pages. Its code, identifiers and UI are in
+Spanish and stay that way (see [language.md](language.md)).
 
-Usa Firebase (proyecto `scrum-cards-ebd50`, configurado en `old/src/modules/app/app.js`) con el
-modelo de datos de [firestore-data-model.md](firestore-data-model.md). No tiene tests.
+It uses Firebase (project `scrum-cards-ebd50`, configured in `old/src/modules/app/app.js`) with
+the data model in [firestore-data-model.md](firestore-data-model.md). The Firestore security rules
+are copied in `old/firestore.rules` (see [security.md](security.md#firestore-rules)). It has no
+tests.
 
-## Ejecutar (Docker, Node 10)
+## Running it (Docker, Node 10)
 
 ```sh
 cd old
@@ -15,41 +18,40 @@ docker run --rm --user 1000:1000 -e HOME=/tmp -v "$PWD":/app -w /app node:10 sh 
 docker run -d -p 3001:3000 --user 1000:1000 -e HOME=/tmp -v "$PWD":/app -w /app node:10 npm start
 ```
 
-- Scripts npm sobre gulp (ver también `old/README.md`): `npm run prepare-dev` = `gulp prepare`
-  (build limpio en `.tmp/`), `npm start` = `gulp server` (watch + BrowserSync sirviendo `.tmp/`
-  en el puerto 3000 del contenedor), `npm run build` = `gulp dist` (build de producción en
+- npm scripts wrap the gulp tasks (see also `old/README.md`): `npm run prepare-dev` =
+  `gulp prepare` (clean build into `.tmp/`), `npm start` = `gulp server` (watch + BrowserSync
+  serving `.tmp/` on container port 3000), `npm run build` = `gulp dist` (production build into
   `dist/`), `gulp server:dist`.
-- Las librerías del navegador (angular, firebase, firebaseui, bootstrap, jquery…) son
-  dependencias npm (antes bower). Se referencian a mano desde `old/src/index.html` como rutas
-  `node_modules/...`, en orden de carga: agregar una librería implica agregar su
-  `<script>`/`<link>` ahí. El servidor de desarrollo mapea `/node_modules`; `gulp dist` las empaqueta
-  en `dist/js/vendor-*.js` / `dist/css/vendor-*.css` con useref (`searchPath: ['.tmp', '.']`).
-  Sass resuelve `@import "bootstrap/..."` desde `node_modules`.
-- Cordova (`gulp dist` → `www/`, `cordova run android`) era el destino móvil original; no hace
-  falta para la versión web.
+- Browser libraries (angular, firebase, firebaseui, bootstrap, jquery…) are npm dependencies
+  (previously bower). They are referenced by hand from `old/src/index.html` as `node_modules/...`
+  paths, in load order: adding a library means adding its `<script>`/`<link>` there. The dev
+  server maps `/node_modules`; `gulp dist` bundles them into `dist/js/vendor-*.js` /
+  `dist/css/vendor-*.css` via useref (`searchPath: ['.tmp', '.']`). Sass resolves
+  `@import "bootstrap/..."` from `node_modules`.
+- Cordova (`gulp dist` → `www/`, `cordova run android`) was the original mobile target; it is not
+  needed for the web version.
 
-## Arquitectura (`old/src/`)
+## Architecture (`old/src/`)
 
-- Cada funcionalidad es un módulo `modules/<nombre>/` con `<nombre>.js` (estado de ui-router +
-  controlador), plantilla `.html` y `.scss`. gulp compila el JS de cada módulo con
-  webpack/Babel en `.tmp/modules/`, las plantillas en `partials.js` (angular-templatecache), e
-  inyecta los archivos en `index.html` (gulp-inject, tarea `inject`).
-- `modules/app/app.js`: `AppCtrl` raíz (estado de sesión, `loginGoogle` con
-  `signInWithPopup`, cierre de sesión, upsert del usuario). Los controladores hijos lo alcanzan
-  con `$scope.$parent.AppCtrl.currentUserPromise`.
-- `modules/firebase/firebase.js`: servicios Angular que envuelven los globales `firebase` y
-  `firestore`, más una directiva del widget FirebaseUI que ya no se usa.
-- `modules/equipo-item/`: toda la lógica de votación y gestión de integrantes.
-- Los callbacks de Firebase corren fuera del digest de AngularJS: envolver los cambios de estado
-  en `$timeout`/`$applyAsync` o la vista no se actualiza.
-- Toda pantalla se suscribe con `onSnapshot` y debe desuscribirse en `$scope.$on('$destroy')`.
+- Each feature is a module under `modules/<name>/` with `<name>.js` (ui-router state +
+  controller), an `.html` template and `.scss`. gulp compiles each module's JS with
+  webpack/Babel into `.tmp/modules/`, templates into `partials.js` (angular-templatecache), and
+  injects the module files into `index.html` (gulp-inject, task `inject`).
+- `modules/app/app.js`: root `AppCtrl` (auth state, `loginGoogle` via `signInWithPopup`, sign-out,
+  user upsert). Child controllers reach it through `$scope.$parent.AppCtrl.currentUserPromise`.
+- `modules/firebase/firebase.js`: Angular services wrapping the global `firebase` and
+  `firestore`, plus a FirebaseUI widget directive that is no longer used.
+- `modules/equipo-item/`: all the voting logic and member management.
+- Firebase callbacks run outside AngularJS's digest: wrap state changes in
+  `$timeout`/`$applyAsync` or the view will not update.
+- Every screen subscribes with `onSnapshot` and must unsubscribe in `$scope.$on('$destroy')`.
 
-## Problemas conocidos
+## Known pitfalls
 
-- No reintroducir un handler global de click que detenga `PointerEvent`s (un viejo parche
-  "ng-click exec twice" en `old/src/index.html`): los navegadores actuales envían todo click como
-  `PointerEvent`, así que desactiva todos los `ng-click`.
-- No usar el flujo redirect de FirebaseUI / `signInWithRedirect`: falla en navegadores que
-  particionan el almacenamiento de terceros (app en `localhost`, auth en `firebaseapp.com`).
-- El login con Google solo funciona desde dominios en Firebase Authentication → Authorized
-  domains (`localhost` por defecto).
+- Do not reintroduce a global click handler that stops `PointerEvent`s (an old "ng-click exec
+  twice" fix in `old/src/index.html`): modern browsers deliver every click as a `PointerEvent`, so
+  it disables every `ng-click`.
+- Do not use FirebaseUI's redirect flow / `signInWithRedirect`: it fails on browsers that
+  partition third-party storage (app on `localhost`, auth on `firebaseapp.com`).
+- Google sign-in only works from domains listed in Firebase Authentication → Authorized domains
+  (`localhost` by default).
