@@ -2,7 +2,8 @@
 
 Original, complete implementation (2018): login, teams, members, voting rounds and results.
 AngularJS 1.5, gulp 3, webpack 1 (through gulp-webpack), Cordova. It is **frozen**: only fixes
-that keep it running. It is not deployed to GitHub Pages. Its code, identifiers and UI are in
+that keep it running. It is not deployed, and Dependabot does not open pull requests for it (see
+[security.md](security.md#dependency-updates)). Its code, identifiers and UI are in
 Spanish and stay that way (see [language.md](language.md)). Its UI still shows the app's
 original name, Scrum Cards.
 

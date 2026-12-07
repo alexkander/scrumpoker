@@ -11,6 +11,12 @@
   docker run --rm -v "$PWD":/repo:ro zricethezav/gitleaks:latest git /repo --redact
   ```
 
+## Dependency updates
+
+[`.github/dependabot.yml`](../.github/dependabot.yml) checks the root app's npm dependencies weekly
+and excludes `old/`, which is frozen. Dependabot alerts for `old/` still show in the Security tab;
+they are not acted on unless they keep `old/` from running.
+
 ## Firebase configuration
 
 `old/src/modules/app/app.js` contains the Firebase web configuration (`apiKey`, `projectId`…).

@@ -9,6 +9,7 @@ Project rules: [docs/versioning.md](docs/versioning.md).
 ## [Unreleased]
 
 ### Added
+- Dependabot configuration for the root app's npm dependencies, excluding the frozen `old/`.
 - Deployment to the home lab S3 bucket (Garage) at <https://alexkander.dev/scrumpoker/>, with
   `scripts/deploy-s3.sh`, and a `404.html` page, mirroring eclipse-weather.
 - MIT license (`LICENSE`, `license` field in `package.json`).
